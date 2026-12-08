@@ -1,23 +1,46 @@
 using Player.Controller;
 using Player.Data;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Player.Model
 {
     public class PlayerModel
     {
-        private GameObject playerObject;
-        private PlayerParameter playerParameter;
+        private readonly PlayerController pC;
+        private Vector2 velocity = new Vector2(5,0);
+        private Vector2 pivotPosition;
+        private bool isLeftRotate = true;
         
-        public PlayerModel(PlayerController pC)
+        public PlayerModel(PlayerController pC) => this.pC = pC;
+        public void Move()
         {
-            playerObject = pC.gameObject;
-            playerParameter = pC.PlayerParameter;
+            Vector3 newVelocity = velocity.normalized * math.max(velocity.magnitude - pC.PlayerParameter.Acceleration * Time.deltaTime, pC.PlayerParameter.MinVelocity);
+            pC.gameObject.transform.position += newVelocity * Time.deltaTime;
+            velocity = newVelocity;
         }
 
-        public void Move(Vector2 input)
+        public void SetPivot(Vector2 mousePosition, bool isLeftClick)
         {
-            playerObject.transform.position += new Vector3(input.x * playerParameter.MoveSpeed * Time.deltaTime, 0f);
+            pivotPosition = pC.MainCamera.ScreenToWorldPoint(mousePosition);
+            isLeftRotate = isLeftClick;
+        }
+
+        public void Rotate()
+        {
+            float angleValue = 180 * pC.PlayerParameter.RotateSpeed / math.PI / Vector2.Distance((Vector2)pC.gameObject.transform.position, pivotPosition);
+            float angle = isLeftRotate ? angleValue : -angleValue;
+            pC.gameObject.transform.RotateAround(pivotPosition, Vector3.forward, angle * Time.deltaTime);
+            Vector2 velocityValue = Vector2.Perpendicular((Vector2)pC.gameObject.transform.position - pivotPosition).normalized * pC.PlayerParameter.RotateSpeed;
+            velocity = isLeftRotate ? velocityValue : -velocityValue;
+        }
+
+        public bool CanBeNewPivot(Vector2 mousePosition, bool isLeftClick)
+        {
+            if(isLeftClick != isLeftRotate) 
+                return true;
+            Vector2 newPivotPosition = pC.MainCamera.ScreenToWorldPoint(mousePosition);
+            return (newPivotPosition - pivotPosition).magnitude > pC.PlayerParameter.PivotRadius;
         }
     }
 }

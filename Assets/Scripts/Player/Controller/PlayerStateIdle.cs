@@ -21,22 +21,24 @@ namespace Player.Controller
 
         public void OnUpdate()
         {
-            
+            pC.PM.Move();
         }
 
         public void OnExit()
         {
+            controls.UI.Click.performed -= OnClick;
+            controls.UI.RightClick.performed -= OnRightClick;            
             controls.Disable();
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
         {
-            //change state
+            pC.SM.ChangeState(new PlayerStateRotate(pC, true));
         }
 
         private void OnRightClick(InputAction.CallbackContext callbackContext)
         {
-            //change state
+            pC.SM.ChangeState(new PlayerStateRotate(pC, false));
         }
     }
 }
