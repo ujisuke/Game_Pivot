@@ -13,5 +13,7 @@ namespace Player.Data
         public float MinVelocity => minVelocity;
         [SerializeField] private float pivotRadius = 1f;
         public float PivotRadius => pivotRadius;
+        [SerializeField] private float boostAngle;
+        public float BoostAngle => boostAngle;
     }
 }
