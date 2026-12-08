@@ -29,6 +29,8 @@ namespace Player.Controller
         {
             pC.PM.Rotate();
             pC.PM.SetBoost(false);
+            if(pC.IsDead)
+                pC.SM.ChangeState(new PlayerStateDead(pC));
         }
 
         public void OnExit()

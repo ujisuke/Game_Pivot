@@ -12,6 +12,7 @@ namespace Player.Model
         private Vector2 pivotPosition;
         private bool isLeftRotate = true;
         private float boostCount = 0f;
+        public bool IsBoosting => boostCount > 0f;
         
         public PlayerModel(PlayerController pC) => this.pC = pC;
         public void Move()

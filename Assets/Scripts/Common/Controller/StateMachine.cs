@@ -16,7 +16,6 @@ namespace Common.Controller
         {
             if(currentState == null)
                 return;
-            
             currentState.OnUpdate();
         }
 

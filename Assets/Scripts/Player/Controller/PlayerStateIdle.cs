@@ -22,6 +22,8 @@ namespace Player.Controller
         public void OnUpdate()
         {
             pC.PM.Move();
+            if(pC.IsDead)
+                pC.SM.ChangeState(new PlayerStateDead(pC));
         }
 
         public void OnExit()
