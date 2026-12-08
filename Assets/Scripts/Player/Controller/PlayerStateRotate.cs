@@ -22,17 +22,20 @@ namespace Player.Controller
             controls.Enable();
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
+            controls.UI.ScrollWheel.performed += OnScroll;
         }
 
         public void OnUpdate()
         {
             pC.PM.Rotate();
+            pC.PM.SetBoost(false);
         }
 
         public void OnExit()
         {
             controls.UI.Click.performed -= OnClick;
             controls.UI.RightClick.performed -= OnRightClick;   
+            controls.UI.ScrollWheel.performed -= OnScroll;
             controls.Disable();
         }
 
@@ -50,6 +53,11 @@ namespace Player.Controller
                 pC.SM.ChangeState(new PlayerStateRotate(pC, false));
             else
                 pC.SM.ChangeState(new PlayerStateIdle(pC));
+        }
+
+        private void OnScroll(InputAction.CallbackContext callbackContext)
+        {
+            pC.PM.SetBoost(true);
         }
     }
 }
