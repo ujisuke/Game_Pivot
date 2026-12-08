@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7a4416ab97616740bf3ff80a3cc6085, type: 3}
   m_Name: PlayerParameter
   m_EditorClassIdentifier: Assembly-CSharp::Player.Data.PlayerParameter
-  moveSpeed: 3
+  rotateSpeed: 5
+  acceleration: 2
+  minVelocity: 1
+  pivotRadius: 1

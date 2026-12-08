@@ -8,10 +8,12 @@ namespace Player.Controller
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private StateMachine sM;
-        public StateMachine PC => PC;
+        public StateMachine SM => sM;
         public PlayerModel PM { get; private set;}
         [SerializeField] private PlayerParameter playerParameter;
         public PlayerParameter PlayerParameter => playerParameter;
+        [SerializeField] private Camera maincamera;
+        public Camera MainCamera => maincamera;
         
         private void Start()
         {
