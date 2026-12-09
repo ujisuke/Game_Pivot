@@ -2,14 +2,14 @@ using UnityEngine;
 
 namespace Common.Controller
 {
-    public class HittableStateDestroy : IState
+    public class MyObjectStateDestroy : IState
     {
-        private HittableObjectController hC;
-        public HittableStateDestroy(HittableObjectController hC) => this.hC = hC;
+        private MyObjectController mC;
+        public MyObjectStateDestroy(MyObjectController mC) => this.mC = mC;
         
         public void OnEnter()
         {
-            hC.OnDestroy();
+            mC.OnDestroyObject();
         }
 
         public void OnUpdate()

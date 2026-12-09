@@ -10,7 +10,7 @@ namespace Block.Controller
         public override void OnPlayer()
         {
             if(StageModel.Instance.PC.PM.IsBoosting)
-                IsDestroyed = true;
+                DestroyedAction.Invoke();
             else
                 StageModel.Instance.PC.Dead();
         }

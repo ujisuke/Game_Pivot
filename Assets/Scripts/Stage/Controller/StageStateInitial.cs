@@ -11,7 +11,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
-            StageModel.Initialize();
+            StageModel.Initialize(sC);
         }
 
         public void OnUpdate()
