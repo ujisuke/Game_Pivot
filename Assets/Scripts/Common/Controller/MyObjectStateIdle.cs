@@ -1,0 +1,30 @@
+using UnityEngine;
+
+namespace Common.Controller
+{
+    public class MyObjectStateIdle : IState
+    {
+        private MyObjectController mC;
+        public MyObjectStateIdle(MyObjectController mC) => this.mC = mC;
+        
+        public void OnEnter()
+        {
+            mC.DestroyedAction += OnDestroyed;
+        }
+
+        public void OnUpdate()
+        {
+
+        }
+
+        public void OnExit()
+        {
+            mC.DestroyedAction -= OnDestroyed;
+        }
+
+        private void OnDestroyed()
+        {
+            mC.SM.ChangeState(new MyObjectStateDestroy(mC));
+        }
+    }
+}
