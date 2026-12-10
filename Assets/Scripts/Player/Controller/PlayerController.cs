@@ -1,3 +1,4 @@
+using System;
 using Common.Controller;
 using Player.Data;
 using Player.Model;
@@ -17,12 +18,18 @@ namespace Player.Controller
         public Camera MainCamera => maincamera;
         public bool IsDead { get; private set; }
         [SerializeField] private PlayerView pV;
+        public PlayerView PV => pV;
+        [SerializeField] private float destroyDelay = 0.5f;
+        public bool IsInvincible = false;
+        [SerializeField] private float invincibleDuration = 0.1f;
+        public float InvincibleDuration => invincibleDuration;
         
         private void Start()
         {
             IsDead = false;
             PM = new PlayerModel(this);
             sM.Initialize(new PlayerStateInitial(this));
+            pV.Initialize(this);
         }
 
         public void Dead()
@@ -30,9 +37,9 @@ namespace Player.Controller
             IsDead = true;
         }
 
-        public void OnDestroy()
+        public void OnDestroyObject()
         {
-            pV.DestroyObject();
+            pV.DestroyObject(destroyDelay);
         }
     }
 }

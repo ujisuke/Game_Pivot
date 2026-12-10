@@ -17,6 +17,7 @@ namespace Player.Controller
             controls.Enable();
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
+            pC.PV.PlayAnimation("Idle");
         }
 
         public void OnUpdate()

@@ -14,7 +14,7 @@ namespace Player.Controller
         public void OnEnter()
         {
             StageModel.Instance.UpdatePlayer();
-            pC.OnDestroy();
+            pC.OnDestroyObject();
         }
 
         public void OnUpdate()

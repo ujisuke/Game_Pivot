@@ -13,8 +13,9 @@ namespace Common.Controller
         //[SerializeField] private PlayerParameter playerParameter;
         //public PlayerParameter PlayerParameter => playerParameter;
         [SerializeField] protected MyObjectView mV;
+        public MyObjectView MV => mV;
         [SerializeField] private float initializeDelay = 0f;
-        [SerializeField] private float destroyDelay = 0f;
+        [SerializeField] private float destroyDelay = 0.2f;
         
         protected virtual void Start()
         {

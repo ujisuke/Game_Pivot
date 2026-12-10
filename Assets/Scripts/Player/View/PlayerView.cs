@@ -1,12 +1,60 @@
+using System.Collections;
+using Player.Controller;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Player.View
 {
     public class PlayerView : MonoBehaviour
     {
-        public void DestroyObject()
+        [SerializeField] private Animator animator;
+        private PlayerController pC;
+        private Vector2 originalScale;
+
+        public void Initialize(PlayerController pC)
         {
+            this.pC = pC;
+            originalScale = transform.localScale;
+        }
+
+        public void GetInvincible(float duration)
+        {
+            StartCoroutine(GetInvincibleCoroutine(duration));
+        }
+
+        private IEnumerator GetInvincibleCoroutine(float duration)
+        {
+            pC.IsInvincible = true;
+            transform.localScale = new Vector2(originalScale.x, originalScale.y * 0.8f);
+            yield return new WaitForSeconds(duration);
+            transform.localScale = originalScale;
+            pC.IsInvincible = false;
+        }
+
+        public void FixAngleForRotate()
+        {
+            float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);
+            float phi = 270 + theta;
+            transform.localScale = new Vector2(math.abs(transform.localScale.x) * (pC.PM.IsLeftRotate ? -1f : 1f), transform.localScale.y);
+            transform.rotation = Quaternion.Euler(0f, 0f, phi);
+        }
+
+        public void DestroyObject(float delay)
+        {
+            StartCoroutine(DestroyCoroutine(delay));
+        }
+
+        private IEnumerator DestroyCoroutine(float delay)
+        {
+            PlayAnimation("Destroyed", delay);
+            yield return new WaitForSeconds(delay);
             Destroy(gameObject);
+        }
+
+        public void PlayAnimation(string clipName, float playTime = -1f)
+        {
+            animator.speed = playTime > 0f ? 1f / playTime : 1f;
+            animator.Play(clipName);
         }
     }
 }

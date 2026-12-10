@@ -23,10 +23,15 @@ namespace Player.Controller
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
             controls.UI.ScrollWheel.performed += OnScroll;
+            pC.PV.PlayAnimation("Rotate");
+            pC.PV.FixAngleForRotate();
+            //pC.PV.GetInvincible(pC.InvincibleDuration);
         }
 
         public void OnUpdate()
         {
+            //if(pC.IsInvincible)
+            //    return;
             pC.PM.Rotate();
             pC.PM.SetBoost(false);
             if(pC.IsDead)

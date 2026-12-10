@@ -10,6 +10,7 @@ namespace Common.Controller
         public void OnEnter()
         {
             mC.DestroyedAction += OnDestroyed;
+            mC.MV.PlayAnimation("Idle");
         }
 
         public void OnUpdate()
