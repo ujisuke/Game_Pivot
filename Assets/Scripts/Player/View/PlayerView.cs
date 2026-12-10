@@ -8,6 +8,7 @@ namespace Player.View
     public class PlayerView : MonoBehaviour
     {
         [SerializeField] private Animator animator;
+        [SerializeField] private RadiusLine radiusLine;
         private PlayerController pC;
         private Vector2 originalScale;
 
@@ -31,12 +32,24 @@ namespace Player.View
             pC.IsInvincible = false;
         }
 
-        public void FixAngleForRotate()
+        public void InitializeToRotate(Vector2 pivotPosition)
         {
             float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);
             float phi = 270 + theta;
             transform.localScale = new Vector2(math.abs(transform.localScale.x) * (pC.PM.IsLeftRotate ? -1f : 1f), transform.localScale.y);
             transform.rotation = Quaternion.Euler(0f, 0f, phi);
+            radiusLine.Make(pivotPosition);
+        }
+
+        public void Rotate(Vector2 pivotPosition, float angle)
+        {
+            gameObject.transform.RotateAround(pivotPosition, Vector3.forward, angle * Time.deltaTime);
+            radiusLine.Rotate(pivotPosition);
+        }
+
+        public void StopRotate()
+        {
+            radiusLine.DestroyLine();
         }
 
         public void DestroyObject(float delay)

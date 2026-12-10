@@ -33,7 +33,7 @@ namespace Player.Model
             float angleValue = boostCount > 0f ? pC.PlayerParameter.BoostAngle :
                 180 * pC.PlayerParameter.RotateSpeed / math.PI / Vector2.Distance((Vector2)pC.gameObject.transform.position, PivotPosition);
             float angle = IsLeftRotate ? angleValue : -angleValue;
-            pC.gameObject.transform.RotateAround(PivotPosition, Vector3.forward, angle * Time.deltaTime);
+            pC.PV.Rotate(PivotPosition, angle);
             Vector2 velocityValue = Vector2.Perpendicular((Vector2)pC.gameObject.transform.position - PivotPosition).normalized * pC.PlayerParameter.RotateSpeed;
             Velocity = IsLeftRotate ? velocityValue : -velocityValue;
         }

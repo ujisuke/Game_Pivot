@@ -24,7 +24,7 @@ namespace Player.Controller
             controls.UI.RightClick.performed += OnRightClick;
             controls.UI.ScrollWheel.performed += OnScroll;
             pC.PV.PlayAnimation("Rotate");
-            pC.PV.FixAngleForRotate();
+            pC.PV.InitializeToRotate(pC.PM.PivotPosition);
             //pC.PV.GetInvincible(pC.InvincibleDuration);
         }
 
@@ -44,6 +44,7 @@ namespace Player.Controller
             controls.UI.RightClick.performed -= OnRightClick;   
             controls.UI.ScrollWheel.performed -= OnScroll;
             controls.Disable();
+            pC.PV.StopRotate();
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
