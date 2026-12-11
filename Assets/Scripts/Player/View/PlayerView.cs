@@ -11,6 +11,8 @@ namespace Player.View
         [SerializeField] private RadiusLine radiusLine;
         private PlayerController pC;
         private Vector2 originalScale;
+        private Vector2 oldPivotPosition = new(-100f, -100f);
+        private bool oldIsLeftRotate = false;
 
         public void Initialize(PlayerController pC)
         {
@@ -32,13 +34,23 @@ namespace Player.View
             pC.IsInvincible = false;
         }
 
-        public void InitializeToRotate(Vector2 pivotPosition)
+        public void InitializeToRotate(Vector2 newPivotPosition)
         {
             float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);
             float phi = 270 + theta;
             transform.localScale = new Vector2(math.abs(transform.localScale.x) * (pC.PM.IsLeftRotate ? -1f : 1f), transform.localScale.y);
             transform.rotation = Quaternion.Euler(0f, 0f, phi);
-            radiusLine.Make(pivotPosition);
+            if(oldPivotPosition.x > -99f)
+            {
+                Vector2 oldToP = (Vector2)transform.position - oldPivotPosition;
+                Vector2 oldToNew = newPivotPosition - oldPivotPosition;
+                if(Vector2.Angle(oldToP, oldToNew) < 90f && pC.PM.IsLeftRotate != oldIsLeftRotate)
+                    transform.localScale = new Vector2(transform.localScale.x, -transform.localScale.y);
+            }
+
+            oldPivotPosition = newPivotPosition;
+            oldIsLeftRotate = pC.PM.IsLeftRotate;
+            radiusLine.Make(newPivotPosition);
         }
 
         public void Rotate(Vector2 pivotPosition, float angle)

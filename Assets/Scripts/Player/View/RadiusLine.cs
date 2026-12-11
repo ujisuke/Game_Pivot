@@ -36,13 +36,15 @@ namespace Player.View
             currentPivot = Instantiate(pivotPrefab);
             currentPivot.transform.position = pivotPosition;
 
-            currentLineBase.transform.rotation = transform.rotation;
+            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition) + 90f;
+            currentLineBase.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         public void Rotate(Vector2 pivotPosition)
         {
             currentLineBase.transform.position = 0.5f * (pivotPosition + (Vector2)transform.position);
-            currentLineBase.transform.rotation = transform.rotation;
+            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition) + 90f;
+            currentLineBase.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         public void DestroyLine()
