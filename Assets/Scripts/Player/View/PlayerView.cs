@@ -34,6 +34,11 @@ namespace Player.View
             pC.IsInvincible = false;
         }
 
+        public void Move(Vector2 velocity)
+        {
+            transform.position += (Vector3)velocity * Time.deltaTime;
+        }
+
         public void InitializeToRotate(Vector2 newPivotPosition)
         {
             float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);

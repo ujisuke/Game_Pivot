@@ -8,19 +8,18 @@ namespace Stage.Model
 {
     public class StageModel
     {
-        private StageController sC;
         public static StageModel Instance { get; private set;}
         public PlayerController PC { get; private set; }
-        private List<CoinController> coinList = new();
+        private readonly List<CoinController> coinList = new();
 
-        public StageModel(StageController sC)
+        public StageModel()
         {
-            this.sC = sC;
+
         }
 
-        public static void Initialize(StageController sC)
+        public static void Initialize()
         {
-            Instance = new StageModel(sC);
+            Instance = new StageModel();
         }
 
         public void UpdatePlayer(PlayerController pC = null)

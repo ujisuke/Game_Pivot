@@ -6,12 +6,12 @@ namespace Stage.Controller
 {
     public class StageStateInitial : IState
     {
-        private StageController sC;
+        private readonly StageController sC;
         public StageStateInitial(StageController sC) => this.sC = sC;
 
         public void OnEnter()
         {
-            StageModel.Initialize(sC);
+            StageModel.Initialize();
         }
 
         public void OnUpdate()

@@ -7,34 +7,38 @@ namespace Player.Model
 {
     public class PlayerModel
     {
-        private readonly PlayerController pC;
+        private readonly PlayerParameter playerParameter;
+        private readonly Camera mainCamera;
+        public float Angle { get; private set; } = 0f;
         public Vector2 Velocity { get; private set;} = new Vector2(5,0);
         public Vector2 PivotPosition { get; private set;}
         public bool IsLeftRotate { get; private set;} = true;
         private float boostCount = 0f;
         public bool IsBoosting => boostCount > 0f;
         
-        public PlayerModel(PlayerController pC) => this.pC = pC;
+        public PlayerModel(PlayerParameter playerParameter, Camera mainCamera)
+        {
+            this.playerParameter = playerParameter;
+            this.mainCamera = mainCamera;
+        }
+
         public void Move()
         {
-            Vector3 newVelocity = Velocity.normalized * math.max(Velocity.magnitude - pC.PlayerParameter.Acceleration * Time.deltaTime, pC.PlayerParameter.MinVelocity);
-            pC.gameObject.transform.position += newVelocity * Time.deltaTime;
-            Velocity = newVelocity;
+            Velocity = Velocity.normalized * math.max(Velocity.magnitude - playerParameter.Acceleration * Time.deltaTime, playerParameter.MinVelocity);
         }
 
         public void SetPivot(Vector2 mousePosition, bool isLeftClick)
         {
-            PivotPosition = pC.MainCamera.ScreenToWorldPoint(mousePosition);
+            PivotPosition = mainCamera.ScreenToWorldPoint(mousePosition);
             IsLeftRotate = isLeftClick;
         }
 
-        public void Rotate()
+        public void Rotate(Vector2 playerPosition)
         {
-            float angleValue = boostCount > 0f ? pC.PlayerParameter.BoostAngle :
-                180 * pC.PlayerParameter.RotateSpeed / math.PI / Vector2.Distance((Vector2)pC.gameObject.transform.position, PivotPosition);
-            float angle = IsLeftRotate ? angleValue : -angleValue;
-            pC.PV.Rotate(PivotPosition, angle);
-            Vector2 velocityValue = Vector2.Perpendicular((Vector2)pC.gameObject.transform.position - PivotPosition).normalized * pC.PlayerParameter.RotateSpeed;
+            float angleValue = boostCount > 0f ? playerParameter.BoostAngle :
+                180 * playerParameter.RotateSpeed / math.PI / Vector2.Distance(playerPosition, PivotPosition);
+            Angle = IsLeftRotate ? angleValue : -angleValue;
+            Vector2 velocityValue = Vector2.Perpendicular(playerPosition - PivotPosition).normalized * playerParameter.RotateSpeed;
             Velocity = IsLeftRotate ? velocityValue : -velocityValue;
         }
 
@@ -42,8 +46,8 @@ namespace Player.Model
         {
             if(isLeftClick != IsLeftRotate) 
                 return true;
-            Vector2 newPivotPosition = pC.MainCamera.ScreenToWorldPoint(mousePosition);
-            return (newPivotPosition - PivotPosition).magnitude > pC.PlayerParameter.PivotRadius;
+            Vector2 newPivotPosition = mainCamera.ScreenToWorldPoint(mousePosition);
+            return (newPivotPosition - PivotPosition).magnitude > playerParameter.PivotRadius;
         }
 
         public void SetBoost(bool isBoost)

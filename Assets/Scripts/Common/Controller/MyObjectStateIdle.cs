@@ -4,7 +4,7 @@ namespace Common.Controller
 {
     public class MyObjectStateIdle : IState
     {
-        private MyObjectController mC;
+        private readonly MyObjectController mC;
         public MyObjectStateIdle(MyObjectController mC) => this.mC = mC;
         
         public void OnEnter()

@@ -7,7 +7,7 @@ namespace Player.Controller
 {
     public class PlayerStateRotate : IState
     {
-        private PlayerController pC;
+        private readonly PlayerController pC;
         public PlayerStateRotate(PlayerController pC, bool isLeftClick)
         {
             this.pC = pC;
@@ -32,7 +32,8 @@ namespace Player.Controller
         {
             //if(pC.IsInvincible)
             //    return;
-            pC.PM.Rotate();
+            pC.PM.Rotate(pC.transform.position);
+            pC.PV.Rotate(pC.PM.PivotPosition, pC.PM.Angle);
             pC.PM.SetBoost(false);
             if(pC.IsDead)
                 pC.SM.ChangeState(new PlayerStateDead(pC));

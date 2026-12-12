@@ -7,7 +7,7 @@ namespace Player.Controller
 {
     public class PlayerStateIdle : IState
     {
-        private PlayerController pC;
+        private readonly PlayerController pC;
         public PlayerStateIdle(PlayerController pC) => this.pC = pC;
         private Controls controls;
         
@@ -23,6 +23,7 @@ namespace Player.Controller
         public void OnUpdate()
         {
             pC.PM.Move();
+            pC.PV.Move(pC.PM.Velocity);
             if(pC.IsDead)
                 pC.SM.ChangeState(new PlayerStateDead(pC));
         }

@@ -24,10 +24,10 @@ namespace Player.View
             int i = 0;
             int c = (int)(length / factorDistance);
             if(c != 0)
-                for(float y = 0; y < length; y += factorDistance)
+                for(float x = 0; x < length; x += factorDistance)
                 {
                     GameObject factorInstance = Instantiate(lineFactorPrefab);
-                    factorInstance.transform.position = (Vector2)currentLineBase.transform.position + new Vector2(0f, -0.5f * length + y);
+                    factorInstance.transform.position = (Vector2)currentLineBase.transform.position + new Vector2(-0.5f * length + x, 0f);
                     factorInstance.transform.parent = currentLineBase.transform;
                     factorInstance.GetComponent<LineFactor>().Initialize(i, c);
                     i++;
@@ -36,14 +36,14 @@ namespace Player.View
             currentPivot = Instantiate(pivotPrefab);
             currentPivot.transform.position = pivotPosition;
 
-            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition) + 90f;
+            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition);
             currentLineBase.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         public void Rotate(Vector2 pivotPosition)
         {
             currentLineBase.transform.position = 0.5f * (pivotPosition + (Vector2)transform.position);
-            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition) + 90f;
+            float angle = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pivotPosition);
             currentLineBase.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 

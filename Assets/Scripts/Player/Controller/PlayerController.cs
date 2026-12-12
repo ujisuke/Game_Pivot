@@ -27,7 +27,7 @@ namespace Player.Controller
         private void Start()
         {
             IsDead = false;
-            PM = new PlayerModel(this);
+            PM = new PlayerModel(playerParameter, maincamera);
             sM.Initialize(new PlayerStateInitial(this));
             pV.Initialize(this);
         }
