@@ -1,5 +1,6 @@
 using Common.Controller;
 using Player.Model;
+using Stage.Controller;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -26,6 +27,7 @@ namespace Player.Controller
             pC.PV.PlayAnimation("Rotate");
             pC.PV.InitializeToRotate(pC.PM.PivotPosition);
             //pC.PV.GetInvincible(pC.InvincibleDuration);
+            StageController.Instance.PlayFaceAnimation("Rotate");
         }
 
         public void OnUpdate()

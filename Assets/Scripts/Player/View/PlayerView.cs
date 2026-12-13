@@ -9,6 +9,7 @@ namespace Player.View
     {
         [SerializeField] private Animator animator;
         [SerializeField] private RadiusLine radiusLine;
+        [SerializeField] private GameObject rail;
         private PlayerController pC;
         private Vector2 originalScale;
         private Vector2 oldPivotPosition = new(-100f, -100f);
@@ -36,6 +37,8 @@ namespace Player.View
 
         public void Move(Vector2 velocity)
         {
+            if(rail.activeSelf)
+                rail.SetActive(false);
             transform.position += (Vector3)velocity * Time.deltaTime;
         }
 

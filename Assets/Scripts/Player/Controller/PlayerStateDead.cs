@@ -1,8 +1,6 @@
 using Common.Controller;
-using Player.Model;
+using Stage.Controller;
 using Stage.Model;
-using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Player.Controller
 {
@@ -13,6 +11,8 @@ namespace Player.Controller
         
         public void OnEnter()
         {
+            StageController.Instance.PlayFaceAnimation("Destroyed");
+            StageController.Instance.PlayerDestroyedAction.Invoke();
             StageModel.Instance.UpdatePlayer();
             pC.OnDestroyObject();
         }

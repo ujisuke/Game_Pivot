@@ -1,0 +1,42 @@
+using System.Collections;
+using Transition.Controller;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Transition.View
+{
+    public class TransitionView : MonoBehaviour
+    {
+        [SerializeField] private Animator animator;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private float inTime;
+        [SerializeField] private float outTime;
+        public string CurrentSceneName;
+
+        public void ChangeScene(string to, bool isInitial)
+        {
+            StartCoroutine(ChangeSceneCoroutine(to, isInitial));
+        }
+
+        private IEnumerator ChangeSceneCoroutine(string to, bool isInitial)
+        {
+            spriteRenderer.enabled = true;
+            PlayAnimation("In", inTime);
+            yield return new WaitForSeconds(inTime);
+            if(!isInitial)
+                SceneManager.UnloadSceneAsync(CurrentSceneName);
+            SceneManager.LoadSceneAsync(to, LoadSceneMode.Additive);
+            CurrentSceneName = to;
+            yield return new WaitForSeconds(0.1f);
+            PlayAnimation("Out", outTime);
+            yield return new WaitForSeconds(outTime);
+            spriteRenderer.enabled = false;
+        }
+
+        private void PlayAnimation(string name, float time)
+        {
+            animator.speed = 1f / time;
+            animator.Play(name);
+        }
+    }
+}

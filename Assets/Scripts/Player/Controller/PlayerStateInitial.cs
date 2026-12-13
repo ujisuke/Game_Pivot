@@ -8,22 +8,39 @@ namespace Player.Controller
 {
     public class PlayerStateInitial : IState
     {
-        private PlayerController pC;
+        private readonly PlayerController pC;
         public PlayerStateInitial(PlayerController pC) => this.pC = pC;
+        private Controls controls;
         
         public void OnEnter()
         {
             StageModel.Instance.UpdatePlayer(pC);
+            controls = new Controls();
+            controls.Enable();
+            controls.UI.Click.performed += OnClick;
+            controls.UI.RightClick.performed += OnRightClick;
         }
 
         public void OnUpdate()
         {
-            pC.SM.ChangeState(new PlayerStateIdle(pC));
+
         }
 
         public void OnExit()
         {
+            controls.Disable();
+            controls.UI.Click.performed -= OnClick;
+            controls.UI.RightClick.performed -= OnRightClick;            
+        }
 
+        private void OnClick(InputAction.CallbackContext callbackContext)
+        {
+            pC.SM.ChangeState(new PlayerStateIdle(pC));
+        }
+
+        private void OnRightClick(InputAction.CallbackContext callbackContext)
+        {
+            pC.SM.ChangeState(new PlayerStateIdle(pC));
         }
     }
 }

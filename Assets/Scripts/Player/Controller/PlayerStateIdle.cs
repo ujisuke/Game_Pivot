@@ -1,5 +1,6 @@
 using Common.Controller;
 using Player.Model;
+using Stage.Controller;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,6 +19,7 @@ namespace Player.Controller
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
             pC.PV.PlayAnimation("Idle");
+            StageController.Instance.PlayFaceAnimation("Idle");
         }
 
         public void OnUpdate()
