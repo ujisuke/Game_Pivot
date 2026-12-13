@@ -1,12 +1,93 @@
+using System.Collections;
+using Player.Controller;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Player.View
 {
     public class PlayerView : MonoBehaviour
     {
-        public void DestroyObject()
+        [SerializeField] private Animator animator;
+        [SerializeField] private RadiusLine radiusLine;
+        [SerializeField] private GameObject rail;
+        private PlayerController pC;
+        private Vector2 originalScale;
+        private Vector2 oldPivotPosition = new(-100f, -100f);
+        private bool oldIsLeftRotate = false;
+
+        public void Initialize(PlayerController pC)
         {
+            this.pC = pC;
+            originalScale = transform.localScale;
+        }
+
+        public void GetInvincible(float duration)
+        {
+            StartCoroutine(GetInvincibleCoroutine(duration));
+        }
+
+        private IEnumerator GetInvincibleCoroutine(float duration)
+        {
+            pC.IsInvincible = true;
+            transform.localScale = new Vector2(originalScale.x, originalScale.y * 0.8f);
+            yield return new WaitForSeconds(duration);
+            transform.localScale = originalScale;
+            pC.IsInvincible = false;
+        }
+
+        public void Move(Vector2 velocity)
+        {
+            if(rail.activeSelf)
+                rail.SetActive(false);
+            transform.position += (Vector3)velocity * Time.deltaTime;
+        }
+
+        public void InitializeToRotate(Vector2 newPivotPosition)
+        {
+            float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);
+            float phi = 270 + theta;
+            transform.localScale = new Vector2(math.abs(transform.localScale.x) * (pC.PM.IsLeftRotate ? -1f : 1f), transform.localScale.y);
+            transform.rotation = Quaternion.Euler(0f, 0f, phi);
+            if(oldPivotPosition.x > -99f)
+            {
+                Vector2 oldToP = (Vector2)transform.position - oldPivotPosition;
+                Vector2 oldToNew = newPivotPosition - oldPivotPosition;
+                if(Vector2.Angle(oldToP, oldToNew) < 90f && pC.PM.IsLeftRotate != oldIsLeftRotate)
+                    transform.localScale = new Vector2(transform.localScale.x, -transform.localScale.y);
+            }
+
+            oldPivotPosition = newPivotPosition;
+            oldIsLeftRotate = pC.PM.IsLeftRotate;
+            radiusLine.Make(newPivotPosition);
+        }
+
+        public void Rotate(Vector2 pivotPosition, float angle)
+        {
+            gameObject.transform.RotateAround(pivotPosition, Vector3.forward, angle * Time.deltaTime);
+            radiusLine.Rotate(pivotPosition);
+        }
+
+        public void StopRotate()
+        {
+            radiusLine.DestroyLine();
+        }
+
+        public void DestroyObject(float delay)
+        {
+            StartCoroutine(DestroyCoroutine(delay));
+        }
+
+        private IEnumerator DestroyCoroutine(float delay)
+        {
+            PlayAnimation("Destroyed", delay);
+            yield return new WaitForSeconds(delay);
             Destroy(gameObject);
+        }
+
+        public void PlayAnimation(string clipName, float playTime = -1f)
+        {
+            animator.speed = playTime > 0f ? 1f / playTime : 1f;
+            animator.Play(clipName);
         }
     }
 }

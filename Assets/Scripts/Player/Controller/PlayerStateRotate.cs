@@ -1,5 +1,6 @@
 using Common.Controller;
 using Player.Model;
+using Stage.Controller;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,7 +8,7 @@ namespace Player.Controller
 {
     public class PlayerStateRotate : IState
     {
-        private PlayerController pC;
+        private readonly PlayerController pC;
         public PlayerStateRotate(PlayerController pC, bool isLeftClick)
         {
             this.pC = pC;
@@ -23,11 +24,18 @@ namespace Player.Controller
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
             controls.UI.ScrollWheel.performed += OnScroll;
+            pC.PV.PlayAnimation("Rotate");
+            pC.PV.InitializeToRotate(pC.PM.PivotPosition);
+            //pC.PV.GetInvincible(pC.InvincibleDuration);
+            StageController.Instance.PlayFaceAnimation("Rotate");
         }
 
         public void OnUpdate()
         {
-            pC.PM.Rotate();
+            //if(pC.IsInvincible)
+            //    return;
+            pC.PM.Rotate(pC.transform.position);
+            pC.PV.Rotate(pC.PM.PivotPosition, pC.PM.Angle);
             pC.PM.SetBoost(false);
             if(pC.IsDead)
                 pC.SM.ChangeState(new PlayerStateDead(pC));
@@ -39,6 +47,7 @@ namespace Player.Controller
             controls.UI.RightClick.performed -= OnRightClick;   
             controls.UI.ScrollWheel.performed -= OnScroll;
             controls.Disable();
+            pC.PV.StopRotate();
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
