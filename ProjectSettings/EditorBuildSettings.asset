@@ -23,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Prod/Transition.unity
     guid: 948f745efcf5e124cb895f9f82513f06
+  - enabled: 1
+    path: Assets/Scenes/Prod/Map.unity
+    guid: 4f91db03a36b6c94f8d3d584fb1efa16
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

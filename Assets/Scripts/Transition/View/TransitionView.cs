@@ -8,10 +8,15 @@ namespace Transition.View
     public class TransitionView : MonoBehaviour
     {
         [SerializeField] private Animator animator;
-        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private Canvas canvas;
         [SerializeField] private float inTime;
         [SerializeField] private float outTime;
         [HideInInspector] public string CurrentSceneName;
+
+        public void Initialize()
+        {
+            canvas.enabled = false;
+        }
 
         public void ChangeScene(string to, bool isInitial)
         {
@@ -20,7 +25,7 @@ namespace Transition.View
 
         private IEnumerator ChangeSceneCoroutine(string to, bool isInitial)
         {
-            spriteRenderer.enabled = true;
+            canvas.enabled = true;
             PlayAnimation("In", inTime);
             yield return new WaitForSeconds(inTime);
             if(!isInitial)
@@ -30,7 +35,7 @@ namespace Transition.View
             yield return new WaitForSeconds(0.1f);
             PlayAnimation("Out", outTime);
             yield return new WaitForSeconds(outTime);
-            spriteRenderer.enabled = false;
+            canvas.enabled = false;
         }
 
         private void PlayAnimation(string name, float time)

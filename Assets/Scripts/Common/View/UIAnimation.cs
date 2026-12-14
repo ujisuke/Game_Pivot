@@ -11,7 +11,13 @@ namespace Common.View
 
         private void Update()
         {
-            image.sprite = dummy.sprite;
+            if(dummy.enabled)
+            {
+                image.enabled = true;
+                image.sprite = dummy.sprite;
+            }
+            else
+                image.enabled = false;
         }
 
         public void PlayAnimation(string animationName)

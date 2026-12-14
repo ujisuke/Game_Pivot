@@ -7,12 +7,12 @@ namespace Title.Controller
 {
     public class TitleStateExit : IState
     {
-        private TitleController tC;
+        private readonly TitleController tC;
         public TitleStateExit(TitleController tC) => this.tC = tC;
 
         public void OnEnter()
         {
-            
+            Application.Quit();
         }
 
         public void OnUpdate()
