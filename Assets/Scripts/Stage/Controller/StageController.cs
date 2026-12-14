@@ -14,6 +14,7 @@ namespace Stage.Controller
         public StageView SV => sV;
         public static StageController Instance { get; private set;}
         public Action PlayerDestroyedAction;
+        public Action CloseAction;
 
         private void Awake()
         {
@@ -34,6 +35,16 @@ namespace Stage.Controller
         public void SetRetry()
         {
             sV.SetRetry();
+        }
+
+        public void InvokePlayerDestroyed()
+        {
+            PlayerDestroyedAction.Invoke();
+        }
+
+        public void InvokeClose()
+        {
+            CloseAction.Invoke();
         }
     }
 }

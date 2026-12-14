@@ -12,18 +12,13 @@ namespace Setting.View
         public void Open(string sceneName)
         {
             canvas.enabled = true;
-            if(sceneName == "Title")
-                backButton.SetActive(false);
-            else if(sceneName == "Map")
-            {
-                backButton.SetActive(true);
-                backButtonAnimator.Play("Map");
-            }
-            else
+            if(sceneName == "Stage")
             {
                 backButton.SetActive(true);
                 backButtonAnimator.Play("Stage");
             }
+            else
+                backButton.SetActive(false);
         }
 
         public void Close()

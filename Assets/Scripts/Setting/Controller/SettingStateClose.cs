@@ -1,4 +1,6 @@
 using Common.Controller;
+using Map.Controller;
+using Stage.Controller;
 using Title.Controller;
 using UnityEngine;
 
@@ -20,8 +22,10 @@ namespace Setting.Controller
             sC.SV.Open(sceneName);
             if(sceneName == "Title")
                 TitleController.Instance.InvokeClose();
-            //else if(sceneName == "Map")
-            //else 
+            else if(sceneName == "Map")
+                MapController.Instance.InvokeClose();
+            else
+                StageController.Instance.InvokeClose();
             sC.SM.ChangeState(new SettingStateInitial(sC));
         }
 

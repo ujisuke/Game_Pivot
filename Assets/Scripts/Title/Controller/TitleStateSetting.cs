@@ -15,7 +15,7 @@ namespace Title.Controller
         public void OnEnter()
         {
             SettingController.Instance.InvokeOpen("Title");
-            tC.CloseAction += OnBack;
+            tC.CloseAction += OnClose;
         }
 
         public void OnUpdate()
@@ -25,10 +25,10 @@ namespace Title.Controller
 
         public void OnExit()
         {
-            tC.CloseAction -= OnBack;
+            tC.CloseAction -= OnClose;
         }
 
-        private void OnBack()
+        private void OnClose()
         {
             tC.SM.ChangeState(new TitleStateIdle(tC));
         }

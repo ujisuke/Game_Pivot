@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c56aab9390802344cab9ec3d41934270
+guid: 8f4f29f74e03843428beb0aac190a60d
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.5, y: 0.4827586}
+    pivot: {x: 0.5, y: 0.5185185}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,8 +137,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 188
-      height: 29
+      width: 146
+      height: 27
     spriteID: 79babec6a2b83e24e8b4481a5b7012e0
     spriteBone: []
     spriteOutline: []
@@ -150,16 +150,16 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.4972973, y: 0.5}
+    pivot: {x: 0.5034483, y: 0.5185185}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 41
-      width: 185
-      height: 28
+      y: 39
+      width: 145
+      height: 27
     spriteID: 02839fcce5c891749b11063fbf86d1da
     spriteBone: []
     spriteOutline: []
@@ -168,19 +168,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 41}
+    uvTransform: {x: 4, y: 39}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.5027322, y: 0.5185185}
+    pivot: {x: 0.48979592, y: 0.5}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 77
-      width: 183
-      height: 27
+      y: 74
+      width: 147
+      height: 26
     spriteID: 2f0cfeb415f7cc44b8a95d43476dc4ad
     spriteBone: []
     spriteOutline: []
@@ -189,7 +189,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 77}
+    uvTransform: {x: 4, y: 74}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -209,28 +209,28 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 2
+        x: 23
         y: 2
-        width: 188
-        height: 29
+        width: 146
+        height: 27
       spriteId: 79babec6a2b83e24e8b4481a5b7012e0
     - name: Frame_1
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
-        x: 4
+        x: 23
         y: 2
-        width: 185
-        height: 28
+        width: 145
+        height: 27
       spriteId: 02839fcce5c891749b11063fbf86d1da
     - name: Frame_2
       frameIndex: 2
       additiveSortOrder: 0
       cellRect:
-        x: 4
-        y: 2
-        width: 183
-        height: 27
+        x: 24
+        y: 3
+        width: 147
+        height: 26
       spriteId: 2f0cfeb415f7cc44b8a95d43476dc4ad
     linkedCells: []
     tileCells: []

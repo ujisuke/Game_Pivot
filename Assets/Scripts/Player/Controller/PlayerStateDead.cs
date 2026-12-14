@@ -6,13 +6,13 @@ namespace Player.Controller
 {
     public class PlayerStateDead : IState
     {
-        private PlayerController pC;
+        private readonly PlayerController pC;
         public PlayerStateDead(PlayerController pC) => this.pC = pC;
         
         public void OnEnter()
         {
             StageController.Instance.PlayFaceAnimation("Destroyed");
-            StageController.Instance.PlayerDestroyedAction.Invoke();
+            StageController.Instance.InvokePlayerDestroyed();
             StageModel.Instance.UpdatePlayer();
             pC.OnDestroyObject();
         }
