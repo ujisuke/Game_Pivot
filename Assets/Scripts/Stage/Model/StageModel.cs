@@ -9,7 +9,6 @@ namespace Stage.Model
     public class StageModel
     {
         public static StageModel Instance { get; private set;}
-        public PlayerController PC { get; private set; }
         private readonly List<CoinController> coinList = new();
 
         public StageModel()
@@ -22,11 +21,6 @@ namespace Stage.Model
             Instance = new StageModel();
         }
 
-        public void UpdatePlayer(PlayerController pC = null)
-        {
-            PC = pC;
-        }
-
         public void UpdateCoin(CoinController cC, bool isActive)
         {
             if(isActive)
@@ -34,7 +28,5 @@ namespace Stage.Model
             else
                 coinList.Remove(cC);
         }
-
-        
     }
 }

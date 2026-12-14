@@ -13,7 +13,9 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            sC.MapAction += OnMap;
             sC.PlayerDestroyedAction += OnPlayerDestroyed;
+            sC.SettingAction += OnSetting;
         }
 
         public void OnUpdate()
@@ -23,12 +25,24 @@ namespace Stage.Controller
 
         public void OnExit()
         {
-            
+            sC.MapAction -= OnMap;
+            sC.PlayerDestroyedAction -= OnPlayerDestroyed;
+            sC.SettingAction -= OnSetting;
         }
 
         public void OnPlayerDestroyed()
         {
             sC.SM.ChangeState(new StageStateRetry(sC));
+        }
+
+        private void OnMap()
+        {
+            sC.SM.ChangeState(new StageStateMap(sC));
+        }
+
+        private void OnSetting()
+        {
+            sC.SM.ChangeState(new StageStateSetting(sC, false));
         }
     }
 }

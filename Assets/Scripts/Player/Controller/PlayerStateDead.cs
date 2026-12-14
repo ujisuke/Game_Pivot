@@ -13,7 +13,6 @@ namespace Player.Controller
         {
             StageController.Instance.PlayFaceAnimation("Destroyed");
             StageController.Instance.InvokePlayerDestroyed();
-            StageModel.Instance.UpdatePlayer();
             pC.OnDestroyObject();
         }
 

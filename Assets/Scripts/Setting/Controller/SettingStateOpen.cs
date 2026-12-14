@@ -17,7 +17,7 @@ namespace Setting.Controller
         {
             sC.CloseAction += OnClose;
             sC.BackAction += OnBack;
-            sC.SV.Open(sceneName);
+            sC.SV.Open();
         }
 
         public void OnUpdate()

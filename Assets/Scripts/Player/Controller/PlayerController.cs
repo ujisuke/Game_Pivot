@@ -23,9 +23,12 @@ namespace Player.Controller
         public bool IsInvincible = false;
         [SerializeField] private float invincibleDuration = 0.1f;
         public float InvincibleDuration => invincibleDuration;
+        public static PlayerController Instance { get; private set; }
+        public Action StopAction;
         
         private void Start()
         {
+            Instance = this;
             IsDead = false;
             PM = new PlayerModel(playerParameter, maincamera);
             sM.Initialize(new PlayerStateInitial(this));
@@ -40,6 +43,11 @@ namespace Player.Controller
         public void OnDestroyObject()
         {
             pV.DestroyObject(destroyDelay);
+        }
+
+        public void InvokeStop()
+        {
+            StopAction.Invoke();
         }
     }
 }

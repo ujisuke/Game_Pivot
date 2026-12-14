@@ -19,7 +19,7 @@ namespace Setting.Controller
 
         public void OnEnter()
         {
-            sC.SV.Open(sceneName);
+            sC.SV.Close();
             if(sceneName == "Title")
                 TitleController.Instance.InvokeClose();
             else if(sceneName == "Map")

@@ -27,5 +27,10 @@ namespace Transition.Controller
         {
             tV.ChangeScene(to, isInitial);
         }
+
+        public void ReloadScene()
+        {
+            tV.ChangeScene(tV.CurrentSceneName, false);
+        }
     }
 }

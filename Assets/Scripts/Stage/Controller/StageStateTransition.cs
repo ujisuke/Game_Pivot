@@ -8,17 +8,16 @@ namespace Stage.Controller
     public class StageStateTransition : IState
     {
         private readonly StageController sC;
-        private string name;
 
-        public StageStateTransition(StageController sC, string name)
+
+        public StageStateTransition(StageController sC)
         {
             this.sC = sC;
-            this.name = name;
         }
 
         public void OnEnter()
         {
-            TransitionController.Instance.ChangeScene(name);
+            TransitionController.Instance.ReloadScene();
         }
 
         public void OnUpdate()

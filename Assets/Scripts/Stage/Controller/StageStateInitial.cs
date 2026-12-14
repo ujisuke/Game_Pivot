@@ -1,4 +1,5 @@
 using Common.Controller;
+using Setting.Controller;
 using Stage.Model;
 using Transition.Controller;
 using UnityEngine.InputSystem;
@@ -19,9 +20,13 @@ namespace Stage.Controller
             controls.Enable();
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
+            sC.MapAction += OnMap;
+            sC.SettingAction += OnSetting;
             sC.SV.Initialize();
             if(TransitionController.Instance == null)
-                SceneManager.LoadSceneAsync("TransitionTest", LoadSceneMode.Additive);
+                SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
+            if(SettingController.Instance == null)
+                SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);    
         }
 
         public void OnUpdate()
@@ -34,17 +39,34 @@ namespace Stage.Controller
             controls.Disable();
             controls.UI.Click.performed -= OnClick;
             controls.UI.RightClick.performed -= OnRightClick;   
-            sC.UnsetTry();         
+            sC.MapAction -= OnMap;
+            sC.SettingAction -= OnSetting;     
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
         {
+            if(sC.IsOnUI)
+                return;
+            sC.UnsetTry(); 
             sC.SM.ChangeState(new StageStateIdle(sC));
         }
 
         private void OnRightClick(InputAction.CallbackContext callbackContext)
         {
+            if(sC.IsOnUI)
+                return;
+            sC.UnsetTry();    
             sC.SM.ChangeState(new StageStateIdle(sC));
+        }
+
+        private void OnMap()
+        {
+            sC.SM.ChangeState(new StageStateMap(sC));
+        }
+
+        private void OnSetting()
+        {
+            sC.SM.ChangeState(new StageStateSetting(sC, true));
         }
     }
 }
