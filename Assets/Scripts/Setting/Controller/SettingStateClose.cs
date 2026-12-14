@@ -1,0 +1,38 @@
+using Common.Controller;
+using Title.Controller;
+using UnityEngine;
+
+namespace Setting.Controller
+{
+    public class SettingStateClose : IState
+    {
+        private readonly SettingController sC;
+        private readonly string sceneName;
+
+        public SettingStateClose(SettingController sC, string sceneName)
+        {
+            this.sC = sC;
+            this.sceneName = sceneName;
+        }
+
+        public void OnEnter()
+        {
+            sC.SV.Open(sceneName);
+            if(sceneName == "Title")
+                TitleController.Instance.InvokeClose();
+            //else if(sceneName == "Map")
+            //else 
+            sC.SM.ChangeState(new SettingStateInitial(sC));
+        }
+
+        public void OnUpdate()
+        {
+            
+        }
+
+        public void OnExit()
+        {
+
+        }
+    }
+}

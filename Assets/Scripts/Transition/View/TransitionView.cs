@@ -11,7 +11,7 @@ namespace Transition.View
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private float inTime;
         [SerializeField] private float outTime;
-        public string CurrentSceneName;
+        [HideInInspector] public string CurrentSceneName;
 
         public void ChangeScene(string to, bool isInitial)
         {
