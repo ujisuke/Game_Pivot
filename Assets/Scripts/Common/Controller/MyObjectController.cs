@@ -27,5 +27,10 @@ namespace Common.Controller
         {
             mV.DestroyObject(destroyDelay);
         }
+
+        public void Activate()
+        {
+            mV.Activate();
+        }
     }
 }

@@ -5,11 +5,12 @@ namespace Switch.Controller
 {
     public class SwitchController : HittableObjectController
     {
-        [SerializeField] private GameObject activatedObject;
+        [SerializeField] private MyObjectController activatedObject;
         
         public override void OnPlayer()
         {
-            activatedObject.SetActive(true);
+            activatedObject.gameObject.SetActive(true);
+            
             DestroyedAction.Invoke();
         }
     }

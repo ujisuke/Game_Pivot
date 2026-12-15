@@ -38,5 +38,18 @@ namespace Common.View
             animator.speed = playTime > 0f ? 1f / playTime : 1f;
             animator.Play(clipName);
         }
+
+        public void Activate()
+        {
+            StartCoroutine(ActivateCoroutine());
+        }
+
+        private IEnumerator ActivateCoroutine()
+        {
+            Vector2 originalPosition = transform.position;
+            transform.position += new Vector3(0f, 0.2f, 0f);
+            yield return new WaitForSeconds(0.1f);
+            transform.position = originalPosition;
+        }
     }
 }
