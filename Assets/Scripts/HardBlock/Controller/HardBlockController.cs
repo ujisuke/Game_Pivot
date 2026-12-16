@@ -10,7 +10,8 @@ namespace HardBlock.Controller
     {
         public override void OnPlayer()
         {
-            PlayerController.Instance.Dead();
+            if(!PlayerController.Instance.IsInvincible)
+                PlayerController.Instance.Dead();
         }
     }
 }
