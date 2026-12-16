@@ -20,8 +20,6 @@ namespace Player.Controller
         [SerializeField] private PlayerView pV;
         public PlayerView PV => pV;
         [SerializeField] private float destroyDelay = 0.5f;
-        [HideInInspector] public bool IsOnInvincible = false;
-        [HideInInspector] public bool IsInvincible = false;
         public static PlayerController Instance { get; private set; }
         public Action StopAction;
         

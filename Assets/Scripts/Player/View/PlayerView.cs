@@ -21,20 +21,6 @@ namespace Player.View
             originalScale = transform.localScale;
         }
 
-        public void GetInvincible(float duration)
-        {
-            StartCoroutine(GetInvincibleCoroutine(duration));
-        }
-
-        private IEnumerator GetInvincibleCoroutine(float duration)
-        {
-            pC.IsInvincible = true;
-            transform.localScale = new Vector2(originalScale.x, originalScale.y * 0.8f);
-            yield return new WaitForSeconds(duration);
-            transform.localScale = originalScale;
-            pC.IsInvincible = false;
-        }
-
         public void Move(Vector2 velocity)
         {
             if(rail.activeSelf)

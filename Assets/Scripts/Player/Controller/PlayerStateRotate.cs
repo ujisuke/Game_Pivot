@@ -28,8 +28,6 @@ namespace Player.Controller
             pC.PV.PlayAnimation("Rotate");
             pC.PV.InitializeToRotate(pC.PM.PivotPosition);
             StageController.Instance.PlayFaceAnimation("Rotate");
-            if(pC.IsOnInvincible)
-                pC.IsInvincible = true;
         }
 
         public void OnUpdate()
@@ -51,7 +49,6 @@ namespace Player.Controller
             pC.StopAction -= OnStop;
             controls.Disable();
             pC.PV.StopRotate();
-            pC.IsInvincible = false;
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
