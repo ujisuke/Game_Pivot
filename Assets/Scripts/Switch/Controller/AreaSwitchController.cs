@@ -10,10 +10,11 @@ namespace Switch.Controller
         [SerializeField] private List<Animator> activatedObjectList;
         [SerializeField] private AreaSwitchView aSV;
 
-        protected override void Start()
+        protected override void OnEnable()
         {
-            aSV.Initialize(activatedObjectList);
-            base.Start();
+            if(!isAfterHiding)
+                aSV.Initialize(activatedObjectList);
+            base.OnEnable();
         }
         
         public override void OnPlayer()

@@ -10,15 +10,22 @@ namespace Common.Controller
         public StateMachine SM => sM;
         public Action InitializedAction;
         public Action DestroyedAction;
-        //[SerializeField] private PlayerParameter playerParameter;
-        //public PlayerParameter PlayerParameter => playerParameter;
         [SerializeField] protected MyObjectView mV;
         public MyObjectView MV => mV;
         [SerializeField] private float initializeDelay = 0f;
         [SerializeField] private float destroyDelay = 0.2f;
+        public bool IsHiding = false;
+        protected bool isAfterHiding = false;
         
-        protected virtual void Start()
+        protected virtual void OnEnable()
         {
+            if(IsHiding)
+            {
+                mV.Hide();
+                IsHiding = false;
+                isAfterHiding = true;
+                return;
+            }
             sM.Initialize(new MyObjectStateInitial(this));
             mV.Initialize(this, initializeDelay);
         }

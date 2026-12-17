@@ -46,5 +46,10 @@ namespace Player.Controller
         {
             StopAction.Invoke();
         }
+
+        public void Teleport(Vector2 to)
+        {
+            pV.Teleport(to);
+        }
     }
 }

@@ -17,8 +17,8 @@ namespace Stage.Controller
         public Action SettingAction;
         public Action CloseAction;
         public Action MapAction;
-        public bool IsOnUI = false;
-        public bool IsSetting = false;
+        [HideInInspector] public bool IsOnUI = false;
+        [HideInInspector] public bool IsSetting = false;
 
         private void Awake()
         {

@@ -17,6 +17,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            StageModel.Instance.Reset();
             TransitionController.Instance.ReloadScene();
         }
 

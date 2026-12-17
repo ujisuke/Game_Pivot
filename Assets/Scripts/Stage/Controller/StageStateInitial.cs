@@ -15,7 +15,6 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
-            StageModel.Initialize();
             controls = new Controls();
             controls.Enable();
             controls.UI.Click.performed += OnClick;

@@ -9,10 +9,11 @@ namespace Switch.Controller
         [SerializeField] private Animator activatedObject;
         [SerializeField] private SwitchView sV;
 
-        protected override void Start()
+        protected override void OnEnable()
         {
-            sV.Initialize(activatedObject);
-            base.Start();
+            if(!isAfterHiding)
+                sV.Initialize(activatedObject);
+            base.OnEnable();
         }
         
         public override void OnPlayer()

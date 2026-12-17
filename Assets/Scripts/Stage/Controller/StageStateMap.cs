@@ -14,6 +14,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
             TransitionController.Instance.ChangeScene("Map");
         }

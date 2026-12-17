@@ -30,6 +30,14 @@ namespace Player.View
 
         public void InitializeToRotate(Vector2 newPivotPosition)
         {
+            SetAngle(newPivotPosition);
+            oldPivotPosition = newPivotPosition;
+            oldIsLeftRotate = pC.PM.IsLeftRotate;
+            radiusLine.Make(newPivotPosition);
+        }
+
+        private void SetAngle(Vector2 newPivotPosition)
+        {
             float theta = Vector2.SignedAngle(Vector2.right, (Vector2)transform.position - pC.PM.PivotPosition);
             float phi = 270 + theta;
             transform.localScale = new Vector2(math.abs(transform.localScale.x) * (pC.PM.IsLeftRotate ? -1f : 1f), transform.localScale.y);
@@ -41,10 +49,6 @@ namespace Player.View
                 if(Vector2.Angle(oldToP, oldToNew) < 90f && pC.PM.IsLeftRotate != oldIsLeftRotate)
                     transform.localScale = new Vector2(transform.localScale.x, -transform.localScale.y);
             }
-
-            oldPivotPosition = newPivotPosition;
-            oldIsLeftRotate = pC.PM.IsLeftRotate;
-            radiusLine.Make(newPivotPosition);
         }
 
         public void Rotate(Vector2 pivotPosition, float angle)
@@ -74,6 +78,13 @@ namespace Player.View
         {
             animator.speed = playTime > 0f ? 1f / playTime : 1f;
             animator.Play(clipName);
+        }
+
+        public void Teleport(Vector2 to)
+        {
+            transform.position = to;
+            SetAngle(oldPivotPosition);
+            radiusLine.ReMake();
         }
     }
 }

@@ -5,10 +5,11 @@ namespace Coin.Controller
 {
     public class CoinController : HittableObjectController
     {
-        protected override void Start()
+        protected override void OnEnable()
         {
-            StageModel.Instance.UpdateCoin(this, true);
-            base.Start();
+            if(!isAfterHiding)
+                StageModel.Instance.UpdateCoin(true);
+            base.OnEnable();
         }
 
         public override void OnPlayer()
@@ -18,7 +19,7 @@ namespace Coin.Controller
 
         public override void OnDestroyObject()
         {
-            StageModel.Instance.UpdateCoin(this, false);
+            StageModel.Instance.UpdateCoin(false);
             base.OnDestroyObject();
         }
     }

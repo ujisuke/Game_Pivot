@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 2182342251719922365}
   - component: {fileID: 501076139587134642}
   - component: {fileID: 5810566693961834884}
-  - component: {fileID: 6166546175209587588}
   - component: {fileID: -1398779557479788936}
+  - component: {fileID: 8105301268319870431}
+  - component: {fileID: 7916200158986789804}
   m_Layer: 0
   m_Name: Invincible
   m_TagString: Untagged
@@ -163,51 +164,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.16, y: 0.16}
   m_EdgeRadius: 0
---- !u!114 &6166546175209587588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2292681459869714842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
-  m_Delegates:
-  - eventID: 0
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: -1398779557479788936}
-          m_TargetAssemblyTypeName: Invincible.Controller.InvincibleController, Assembly-CSharp
-          m_MethodName: OnMouseEnter
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 1
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: -1398779557479788936}
-          m_TargetAssemblyTypeName: Invincible.Controller.InvincibleController, Assembly-CSharp
-          m_MethodName: OnMouseExit
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!114 &-1398779557479788936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,3 +176,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8e05ec009ad07f448d308ec018af2b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Invincible.Controller.InvincibleController
+  sM: {fileID: 8105301268319870431}
+  mV: {fileID: 7916200158986789804}
+  initializeDelay: 0
+  destroyDelay: 0.2
+  IsHiding: 0
+--- !u!114 &8105301268319870431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2292681459869714842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e913dd367fd5d034d95d15118ae44b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Controller.StateMachine
+--- !u!114 &7916200158986789804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2292681459869714842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4005b648cf5f754b97f6f746c24dfdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.MyObjectView
+  animator: {fileID: 501076139587134642}

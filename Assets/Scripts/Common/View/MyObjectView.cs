@@ -51,5 +51,10 @@ namespace Common.View
             yield return new WaitForSeconds(0.1f);
             transform.position = originalPosition;
         }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }
