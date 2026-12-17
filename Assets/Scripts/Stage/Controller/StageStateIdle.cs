@@ -20,7 +20,8 @@ namespace Stage.Controller
 
         public void OnUpdate()
         {
-            
+            if(StageModel.Instance.IsClear)
+                sC.SM.ChangeState(new StageStateClear(sC));
         }
 
         public void OnExit()

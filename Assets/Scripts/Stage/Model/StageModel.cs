@@ -11,6 +11,8 @@ namespace Stage.Model
         private static StageModel instance;
         public static StageModel Instance => instance ?? new StageModel();
         private int coinCount;
+        public bool IsClear => coinCount == 0;
+        private List<int> lastStageList = new(){5, 10, 15, 20};
 
         public StageModel()
         {
@@ -25,6 +27,23 @@ namespace Stage.Model
         public void Reset()
         {
             instance = null;
+        }
+
+        public void SetStageName()
+        {
+            int currentStage = int.Parse(StageController.Instance.gameObject.scene.name);
+            if(currentStage != 25 && currentStage == PlayerPrefs.GetInt("Stage", 0))
+                PlayerPrefs.SetInt("Stage", currentStage + 1);
+        }
+
+        public string GetNextSceneName()
+        {
+            int currentStage = int.Parse(StageController.Instance.gameObject.scene.name);
+            if(lastStageList.Contains(currentStage))
+                return "Map";
+            else if(currentStage == 25)
+                return "End";
+            return (currentStage + 1).ToString();
         }
     }
 }
