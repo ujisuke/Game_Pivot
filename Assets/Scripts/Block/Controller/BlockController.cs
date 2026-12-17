@@ -1,5 +1,6 @@
 using Common.Controller;
 using Common.View;
+using Player.Controller;
 using Stage.Model;
 using UnityEngine;
 
@@ -9,10 +10,10 @@ namespace Block.Controller
     {
         public override void OnPlayer()
         {
-            if(StageModel.Instance.PC.PM.IsBoosting)
+            if(PlayerController.Instance.PM.IsBoosting || PivotController.Instance.IsOnInvincible)
                 DestroyedAction.Invoke();
             else
-                StageModel.Instance.PC.Dead();
+                PlayerController.Instance.Dead();
         }
     }
 }

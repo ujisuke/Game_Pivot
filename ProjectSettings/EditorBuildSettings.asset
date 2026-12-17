@@ -14,6 +14,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dev/StageTest.unity
     guid: f842da8d68c0cbd48b71203739429a84
+  - enabled: 1
+    path: Assets/Scenes/Prod/Title.unity
+    guid: 0fae901acf193314e88f4cb464e8002d
+  - enabled: 1
+    path: Assets/Scenes/Prod/Setting.unity
+    guid: 8043c9817568d1e4eba5413e6b35457f
+  - enabled: 1
+    path: Assets/Scenes/Prod/Transition.unity
+    guid: 948f745efcf5e124cb895f9f82513f06
+  - enabled: 1
+    path: Assets/Scenes/Prod/Map.unity
+    guid: 4f91db03a36b6c94f8d3d584fb1efa16
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -24,16 +24,16 @@ namespace Player.Controller
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
             controls.UI.ScrollWheel.performed += OnScroll;
+            pC.StopAction += OnStop;
             pC.PV.PlayAnimation("Rotate");
             pC.PV.InitializeToRotate(pC.PM.PivotPosition);
-            //pC.PV.GetInvincible(pC.InvincibleDuration);
             StageController.Instance.PlayFaceAnimation("Rotate");
         }
 
         public void OnUpdate()
         {
-            //if(pC.IsInvincible)
-            //    return;
+            if(StageController.Instance.IsSetting)
+                return;
             pC.PM.Rotate(pC.transform.position);
             pC.PV.Rotate(pC.PM.PivotPosition, pC.PM.Angle);
             pC.PM.SetBoost(false);
@@ -46,12 +46,17 @@ namespace Player.Controller
             controls.UI.Click.performed -= OnClick;
             controls.UI.RightClick.performed -= OnRightClick;   
             controls.UI.ScrollWheel.performed -= OnScroll;
+            pC.StopAction -= OnStop;
             controls.Disable();
             pC.PV.StopRotate();
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
         {
+            if(StageController.Instance.IsSetting)
+                return;
+            if(StageController.Instance.IsOnUI)
+                return;
             if(pC.PM.CanBeNewPivot(Mouse.current.position.value, true))
                 pC.SM.ChangeState(new PlayerStateRotate(pC, true));
             else
@@ -60,6 +65,10 @@ namespace Player.Controller
 
         private void OnRightClick(InputAction.CallbackContext callbackContext)
         {
+            if(StageController.Instance.IsSetting)
+                return;
+            if(StageController.Instance.IsOnUI)
+                return;
             if(pC.PM.CanBeNewPivot(Mouse.current.position.value, false))
                 pC.SM.ChangeState(new PlayerStateRotate(pC, false));
             else
@@ -68,7 +77,16 @@ namespace Player.Controller
 
         private void OnScroll(InputAction.CallbackContext callbackContext)
         {
+            if(StageController.Instance.IsSetting)
+                return;
             pC.PM.SetBoost(true);
+        }
+
+        private void OnStop()
+        {
+            if(StageController.Instance.IsSetting)
+                return;
+            pC.SM.ChangeState(new PlayerStateStop(pC));
         }
     }
 }

@@ -1,4 +1,5 @@
 using Common.View;
+using Player.Controller;
 using UnityEngine;
 
 namespace Common.Controller
@@ -7,7 +8,8 @@ namespace Common.Controller
     {
         public void OnTriggerEnter2D(Collider2D collision)
         {
-            OnPlayer();
+            if(collision.GetComponent<PlayerController>())
+                OnPlayer();
         }
 
         public abstract void OnPlayer();

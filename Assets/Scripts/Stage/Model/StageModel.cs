@@ -8,33 +8,23 @@ namespace Stage.Model
 {
     public class StageModel
     {
-        public static StageModel Instance { get; private set;}
-        public PlayerController PC { get; private set; }
-        private readonly List<CoinController> coinList = new();
+        private static StageModel instance;
+        public static StageModel Instance => instance ?? new StageModel();
+        private int coinCount;
 
         public StageModel()
         {
-
+            instance = this;
         }
 
-        public static void Initialize()
+        public void UpdateCoin(bool isActive)
         {
-            Instance = new StageModel();
+            coinCount += isActive ? 1 : -1;
         }
 
-        public void UpdatePlayer(PlayerController pC = null)
+        public void Reset()
         {
-            PC = pC;
+            instance = null;
         }
-
-        public void UpdateCoin(CoinController cC, bool isActive)
-        {
-            if(isActive)
-                coinList.Add(cC);
-            else
-                coinList.Remove(cC);
-        }
-
-        
     }
 }

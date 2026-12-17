@@ -1,4 +1,6 @@
+using Map.Controller;
 using Stage.Controller;
+using Title.Controller;
 using Transition.View;
 using UnityEngine;
 
@@ -12,13 +14,23 @@ namespace Transition.Controller
         private void Awake()
         {
             Instance = this;
-            if(StageController.Instance != null)
+            tV.Initialize();
+            if(TitleController.Instance != null)
+                tV.CurrentSceneName = TitleController.Instance.gameObject.scene.name;
+            else if(MapController.Instance != null)
+                tV.CurrentSceneName = MapController.Instance.gameObject.scene.name;
+            else if(StageController.Instance != null)
                 tV.CurrentSceneName = StageController.Instance.gameObject.scene.name;
         }
 
         public void ChangeScene(string to, bool isInitial = false)
         {
             tV.ChangeScene(to, isInitial);
+        }
+
+        public void ReloadScene()
+        {
+            tV.ChangeScene(tV.CurrentSceneName, false);
         }
     }
 }

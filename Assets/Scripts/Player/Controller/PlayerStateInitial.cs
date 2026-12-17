@@ -1,5 +1,6 @@
 using Common.Controller;
 using Player.Model;
+using Stage.Controller;
 using Stage.Model;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,11 +15,11 @@ namespace Player.Controller
         
         public void OnEnter()
         {
-            StageModel.Instance.UpdatePlayer(pC);
             controls = new Controls();
             controls.Enable();
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
+            pC.StopAction += OnStop;
         }
 
         public void OnUpdate()
@@ -30,17 +31,31 @@ namespace Player.Controller
         {
             controls.Disable();
             controls.UI.Click.performed -= OnClick;
-            controls.UI.RightClick.performed -= OnRightClick;            
+            controls.UI.RightClick.performed -= OnRightClick;       
+            pC.StopAction -= OnStop;     
         }
 
         private void OnClick(InputAction.CallbackContext callbackContext)
         {
+            if(StageController.Instance.IsSetting)
+                return;
+            if(StageController.Instance.IsOnUI)
+                return;
             pC.SM.ChangeState(new PlayerStateIdle(pC));
         }
 
         private void OnRightClick(InputAction.CallbackContext callbackContext)
         {
+            if(StageController.Instance.IsSetting)
+                return;
+            if(StageController.Instance.IsOnUI)
+                return;
             pC.SM.ChangeState(new PlayerStateIdle(pC));
+        }
+
+        private void OnStop()
+        {
+            pC.SM.ChangeState(new PlayerStateStop(pC));
         }
     }
 }

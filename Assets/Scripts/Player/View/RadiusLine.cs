@@ -52,5 +52,14 @@ namespace Player.View
             Destroy(currentLineBase);
             Destroy(currentPivot);
         }
+
+        public void ReMake()
+        {
+            if(currentPivot == null)
+                return;
+            Vector2 pivotPosition = currentPivot.transform.position;
+            DestroyLine();
+            Make(pivotPosition);
+        }
     }
 }

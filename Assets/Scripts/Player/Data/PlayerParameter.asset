@@ -16,4 +16,4 @@ MonoBehaviour:
   acceleration: 2
   minVelocity: 1
   pivotRadius: 1
-  boostAngle: 1080
+  boostAngle: 540

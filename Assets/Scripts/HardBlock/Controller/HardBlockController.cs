@@ -1,5 +1,6 @@
 using Common.Controller;
 using Common.View;
+using Player.Controller;
 using Stage.Model;
 using UnityEngine;
 
@@ -9,7 +10,8 @@ namespace HardBlock.Controller
     {
         public override void OnPlayer()
         {
-            StageModel.Instance.PC.Dead();
+            if(!PivotController.Instance.IsOnInvincible)
+                PlayerController.Instance.Dead();
         }
     }
 }

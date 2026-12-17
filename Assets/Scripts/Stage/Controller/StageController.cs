@@ -14,6 +14,11 @@ namespace Stage.Controller
         public StageView SV => sV;
         public static StageController Instance { get; private set;}
         public Action PlayerDestroyedAction;
+        public Action SettingAction;
+        public Action CloseAction;
+        public Action MapAction;
+        [HideInInspector] public bool IsOnUI = false;
+        [HideInInspector] public bool IsSetting = false;
 
         private void Awake()
         {
@@ -34,6 +39,26 @@ namespace Stage.Controller
         public void SetRetry()
         {
             sV.SetRetry();
+        }
+
+        public void InvokePlayerDestroyed()
+        {
+            PlayerDestroyedAction.Invoke();
+        }
+
+        public void InvokeSetting()
+        {
+            SettingAction.Invoke();
+        }
+
+        public void InvokeClose()
+        {
+            CloseAction.Invoke();
+        }
+
+        public void InvokeMap()
+        {
+            MapAction.Invoke();
         }
     }
 }
