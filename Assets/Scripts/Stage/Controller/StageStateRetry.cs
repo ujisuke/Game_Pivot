@@ -34,12 +34,12 @@ namespace Stage.Controller
 
         private void OnClick(InputAction.CallbackContext callbackContext)
         {
-            sC.SM.ChangeState(new StageStateTransition(sC));
+            sC.SM.ChangeState(new StageStateTransition(sC, false));
         }
 
         private void OnRightClick(InputAction.CallbackContext callbackContext)
         {
-            sC.SM.ChangeState(new StageStateTransition(sC));
+            sC.SM.ChangeState(new StageStateTransition(sC, false));
         }
     }
 }

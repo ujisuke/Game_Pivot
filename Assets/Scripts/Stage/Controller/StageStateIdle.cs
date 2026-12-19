@@ -50,7 +50,7 @@ namespace Stage.Controller
 
         private void OnRetry()
         {
-            sC.SM.ChangeState(new StageStateTransition(sC));
+            sC.SM.ChangeState(new StageStateTransition(sC, true));
         }
     }
 }

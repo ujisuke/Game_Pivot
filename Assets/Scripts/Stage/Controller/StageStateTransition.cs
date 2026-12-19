@@ -9,16 +9,19 @@ namespace Stage.Controller
     public class StageStateTransition : IState
     {
         private readonly StageController sC;
+        private bool isPlayerActive;
 
 
-        public StageStateTransition(StageController sC)
+        public StageStateTransition(StageController sC, bool isPlayerActive)
         {
             this.sC = sC;
+            this.isPlayerActive = isPlayerActive;
         }
 
         public void OnEnter()
         {
-            PlayerController.Instance.InvokeStop();
+            if(isPlayerActive)
+                PlayerController.Instance.InvokeStop();
             StageModel.Instance.Reset();
             TransitionController.Instance.ReloadScene();
         }
