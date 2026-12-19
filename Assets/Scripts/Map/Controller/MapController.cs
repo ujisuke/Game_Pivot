@@ -16,6 +16,7 @@ namespace Map.Controller
         public Action SettingAction;
         public Action TitleAction;
         public Action CloseAction;
+        public Action EndingAction;
 
 
         private void Start()
@@ -42,6 +43,11 @@ namespace Map.Controller
         public void InvokeClose()
         {
             CloseAction.Invoke();
+        }
+
+        public void InvokeEnding()
+        {
+            EndingAction.Invoke();
         }
     }
 }

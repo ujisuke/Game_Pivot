@@ -15,6 +15,7 @@ namespace Map.Controller
             mC.StageAction += OnStage;
             mC.SettingAction += OnSetting;
             mC.TitleAction += OnTitle;
+            mC.EndingAction += OnEnding;
         }
 
         public void OnUpdate()
@@ -27,11 +28,17 @@ namespace Map.Controller
             mC.StageAction -= OnStage;
             mC.SettingAction -= OnSetting;
             mC.TitleAction -= OnTitle;
+            mC.EndingAction -= OnEnding;
         }
 
         private void OnStage(int id)
         {
             mC.SM.ChangeState(new MapStateStage(mC, id));
+        }
+
+        private void OnEnding()
+        {
+            mC.SM.ChangeState(new MapStateEnding(mC));
         }
 
         private void OnSetting()

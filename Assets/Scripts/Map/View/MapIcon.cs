@@ -10,18 +10,40 @@ namespace Map.View
         [SerializeField] private UIAnimation number10;
         [SerializeField] private UIAnimation number1;
         private int id;
+        private int currentStage;
 
         public void SetNumber(int id)
         {
             this.id = id;
-            iconBase.PlayAnimation("Idle" + (id % 3));
+            currentStage = PlayerPrefs.GetInt("Stage", 0);
+
+            if(currentStage < id)
+                iconBase.PlayAnimation("Hide");
+            else
+                iconBase.PlayAnimation("Idle");
             number1.PlayAnimation((id % 10).ToString());
             number10.PlayAnimation((id / 10).ToString());
         }
 
+        public void SetEnding()
+        {
+            currentStage = PlayerPrefs.GetInt("Stage", 0);
+            if(PlayerPrefs.GetInt("Stage", 0) == 25)
+                iconBase.PlayAnimation("Idle");
+            else
+                iconBase.PlayAnimation("Hide");            
+        }
+
         public void OnClick()
         {
-            MapController.Instance.InvokeStage(id);
+            if(currentStage >= id)
+                MapController.Instance.InvokeStage(id);
+        }
+
+        public void OnClickEnding()
+        {
+            if(currentStage == 25)
+                MapController.Instance.InvokeEnding();
         }
     }
 }

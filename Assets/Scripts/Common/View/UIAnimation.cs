@@ -8,6 +8,7 @@ namespace Common.View
         [SerializeField] private Image image;
         [SerializeField] private SpriteRenderer dummy;
         [SerializeField] private Animator dummyAnimator;
+        Vector2 originalScale;
 
         private void Update()
         {
@@ -20,10 +21,21 @@ namespace Common.View
                 image.enabled = false;
         }
 
-        public void PlayAnimation(string animationName)
+        public void PlayAnimation(string animationName, float time = -1f)
         {
+            dummyAnimator.speed = time < 0f ? 1f : 1f / time;
             dummyAnimator.Play(animationName);
         }
-        
+
+        public void ScaleUp()
+        {
+            originalScale = image.rectTransform.localScale;
+            image.rectTransform.localScale *= 1.1f;
+        }
+
+        public void ScaleDown()
+        {
+            image.rectTransform.localScale = originalScale;
+        }
     }
 }

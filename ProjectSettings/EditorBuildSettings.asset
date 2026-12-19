@@ -26,6 +26,84 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Prod/Map.unity
     guid: 4f91db03a36b6c94f8d3d584fb1efa16
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/0.unity
+    guid: 0dfd9207d56024e40bc55ead5e66cf4b
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/1.unity
+    guid: 37000a2ec54101043aa2994213d5f231
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/2.unity
+    guid: ca15e1581b0000a4ebbe5f7b44de62d5
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/3.unity
+    guid: 29d4d4e96b5545e4eafa1c3a49946d26
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/4.unity
+    guid: 87c63a55a165e44408a9e3fc80051748
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/5.unity
+    guid: a440f4e6c5feaf54795097981c7d0848
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/6.unity
+    guid: 8b4e1583608e28048a9b2f3f5e921e35
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/7.unity
+    guid: 0b871a2715a21e84a88d28605f276164
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/8.unity
+    guid: c0a16c2611b7e18438a2e77b4c3a327f
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/9.unity
+    guid: 7fb0619770eb93a41af1d9b76d963935
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/10.unity
+    guid: 1389c57fc70f17d4aa7dd98b76407142
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/11.unity
+    guid: 05266844b3ce658428d3712ff26de6cd
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/12.unity
+    guid: 0f1ead56aadebba43a1ac35a4c1548f2
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/13.unity
+    guid: 155cb9e4dccba0947977a0d07c0f0749
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/14.unity
+    guid: 4b3d3510e6e07f04985472387fc36816
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/15.unity
+    guid: 97e943c6256e95d42953903cbcb3d788
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/16.unity
+    guid: cf8ab05bde0a4864db6dcc2f0c32f005
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/17.unity
+    guid: 9494d5685d6e1594fa56e4d54783ae2d
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/18.unity
+    guid: 7500440608bfbe9429e4eca36baa5dec
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/19.unity
+    guid: 40e67cfaa224f9f42a1ccf983b98c869
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/20.unity
+    guid: f857911fa9a802045941e7441583ae6b
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/21.unity
+    guid: b0c5117448c4a504cbd3bc56c3ffba72
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/22.unity
+    guid: 469f8c5233ea6ce40a61414861994cdc
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/23.unity
+    guid: bde50b95afb454d4f92d6fa297b5437b
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/24.unity
+    guid: 3b0b80ba1a405534b94e9cf2b7155cdd
+  - enabled: 1
+    path: Assets/Scenes/Prod/Stages/25.unity
+    guid: 089eeec1c97b8714da77e79ac002d09c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
