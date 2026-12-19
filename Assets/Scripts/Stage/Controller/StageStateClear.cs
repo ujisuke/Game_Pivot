@@ -17,7 +17,7 @@ namespace Stage.Controller
             StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
             TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
-            StageModel.Instance.SetStageName();
+            StageModel.Instance.Save();
         }
 
         public void OnUpdate()

@@ -21,8 +21,9 @@ namespace Common.View
                 image.enabled = false;
         }
 
-        public void PlayAnimation(string animationName)
+        public void PlayAnimation(string animationName, float time = -1f)
         {
+            dummyAnimator.speed = time < 0f ? 1f : 1f / time;
             dummyAnimator.Play(animationName);
         }
 
