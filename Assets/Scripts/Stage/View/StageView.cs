@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Stage.View
@@ -8,6 +9,7 @@ namespace Stage.View
         [SerializeField] private Animator faceAnimator;
         private int oldR = 0;
         [SerializeField] private Animator tryAnimator;
+        [SerializeField] private List<GameObject> buttonList;
 
         public void Initialize()
         {    
@@ -49,6 +51,8 @@ namespace Stage.View
         public void SetRetry()
         {
             tryAnimator.gameObject.SetActive(true);
+            for(int i = 0; i < buttonList.Count; i++)
+                buttonList[i].SetActive(false);
             PlayAnimation(tryAnimator, "Retry");
         }
     }

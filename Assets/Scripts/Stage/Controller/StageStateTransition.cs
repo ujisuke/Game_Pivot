@@ -1,4 +1,5 @@
 using Common.Controller;
+using Player.Controller;
 using Stage.Model;
 using Transition.Controller;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            PlayerController.Instance.InvokeStop();
             StageModel.Instance.Reset();
             TransitionController.Instance.ReloadScene();
         }

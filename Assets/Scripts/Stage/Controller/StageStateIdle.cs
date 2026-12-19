@@ -16,6 +16,7 @@ namespace Stage.Controller
             sC.MapAction += OnMap;
             sC.PlayerDestroyedAction += OnPlayerDestroyed;
             sC.SettingAction += OnSetting;
+            sC.RetryAction += OnRetry;
         }
 
         public void OnUpdate()
@@ -29,6 +30,7 @@ namespace Stage.Controller
             sC.MapAction -= OnMap;
             sC.PlayerDestroyedAction -= OnPlayerDestroyed;
             sC.SettingAction -= OnSetting;
+            sC.RetryAction -= OnRetry;
         }
 
         public void OnPlayerDestroyed()
@@ -44,6 +46,11 @@ namespace Stage.Controller
         private void OnSetting()
         {
             sC.SM.ChangeState(new StageStateSetting(sC, false));
+        }
+
+        private void OnRetry()
+        {
+            sC.SM.ChangeState(new StageStateTransition(sC));
         }
     }
 }
