@@ -18,6 +18,7 @@ namespace Stage.Controller
         public Action CloseAction;
         public Action MapAction;
         public Action RetryAction;
+        public Action NextAction;
         [HideInInspector] public bool IsOnUI = false;
         [HideInInspector] public bool IsSetting = false;
 
@@ -65,6 +66,11 @@ namespace Stage.Controller
         public void InvokeRetry()
         {
             RetryAction.Invoke();
+        }
+
+        public void InvokeNext()
+        {
+            NextAction.Invoke();
         }
     }
 }

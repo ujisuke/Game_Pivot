@@ -10,6 +10,7 @@ namespace Player.View
         [SerializeField] private Animator animator;
         [SerializeField] private RadiusLine radiusLine;
         [SerializeField] private GameObject rail;
+        [SerializeField] private GameObject explosion;
         private PlayerController pC;
         private Vector2 originalScale;
         private Vector2 oldPivotPosition = new(-100f, -100f);
@@ -70,6 +71,9 @@ namespace Player.View
         private IEnumerator DestroyCoroutine(float delay)
         {
             PlayAnimation("Destroyed", delay);
+            GameObject newExplosion = Instantiate(explosion);
+            newExplosion.transform.position = transform.position;
+            newExplosion.SetActive(true);
             yield return new WaitForSeconds(delay);
             Destroy(gameObject);
         }

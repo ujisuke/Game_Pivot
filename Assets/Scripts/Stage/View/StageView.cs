@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Common.View;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Stage.View
 {
@@ -9,11 +11,19 @@ namespace Stage.View
         [SerializeField] private Animator faceAnimator;
         private int oldR = 0;
         [SerializeField] private Animator tryAnimator;
+        [SerializeField] private Animator ghost;
         [SerializeField] private List<GameObject> buttonList;
+        [SerializeField] private UIAnimation result;
+        [SerializeField] private Image mask;
+        [SerializeField] private Image nextButton;
 
         public void Initialize()
         {    
             PlayAnimation(tryAnimator, "Try");
+            ghost.gameObject.SetActive(false);
+            mask.gameObject.SetActive(false);
+            nextButton.gameObject.SetActive(false);
+            result.gameObject.SetActive(false);
         }
 
         public void UnsetTry()
@@ -50,10 +60,27 @@ namespace Stage.View
 
         public void SetRetry()
         {
+            ghost.gameObject.SetActive(true);
             tryAnimator.gameObject.SetActive(true);
             for(int i = 0; i < buttonList.Count; i++)
                 buttonList[i].SetActive(false);
             PlayAnimation(tryAnimator, "Retry");
+        }
+
+        public void ShowResult()
+        {
+            StartCoroutine(ResultCoroutine());
+        }
+
+        private IEnumerator ResultCoroutine()
+        {            
+            mask.gameObject.SetActive(true);
+            for(int i = 0; i < buttonList.Count; i++)
+                buttonList[i].SetActive(false);
+            yield return new WaitForSeconds(0.1f);
+            result.gameObject.SetActive(true);
+            result.PlayAnimation("Peak");
+            nextButton.gameObject.SetActive(true);
         }
     }
 }

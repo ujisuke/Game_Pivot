@@ -16,8 +16,8 @@ namespace Stage.Controller
         {
             StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
-            TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
-            StageModel.Instance.Save();
+            sC.NextAction += OnNext;
+            sC.SV.ShowResult();
         }
 
         public void OnUpdate()
@@ -28,6 +28,13 @@ namespace Stage.Controller
         public void OnExit()
         {
           
+        }
+
+        private void OnNext()
+        {
+            sC.NextAction -= OnNext;
+            TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
+            StageModel.Instance.Save();
         }
 
     }
