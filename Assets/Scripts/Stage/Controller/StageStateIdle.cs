@@ -21,6 +21,8 @@ namespace Stage.Controller
 
         public void OnUpdate()
         {
+            StageModel.Instance.UpdateTime();
+            sC.SV.SetData();
             if(StageModel.Instance.IsClear)
                 sC.SM.ChangeState(new StageStateClear(sC));
         }

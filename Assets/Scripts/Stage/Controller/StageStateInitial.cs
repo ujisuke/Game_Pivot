@@ -2,6 +2,7 @@ using Common.Controller;
 using Setting.Controller;
 using Stage.Model;
 using Transition.Controller;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -15,6 +16,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            StageModel.Instance.SetData(sC.TargetShot, sC.TargetTime);
             controls = new Controls();
             controls.Enable();
             controls.UI.Click.performed += OnClick;
@@ -31,7 +33,8 @@ namespace Stage.Controller
 
         public void OnUpdate()
         {
-            
+            StageModel.Instance.UpdateTime();
+            sC.SV.SetData();
         }
 
         public void OnExit()

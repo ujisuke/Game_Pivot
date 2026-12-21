@@ -19,6 +19,7 @@ namespace Player.Controller
         
         public void OnEnter()
         {
+            StageController.Instance.OneShot();
             controls = new Controls();
             controls.Enable();
             controls.UI.Click.performed += OnClick;

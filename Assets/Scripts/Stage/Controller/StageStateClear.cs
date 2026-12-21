@@ -14,7 +14,6 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
-            StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
             sC.NextAction += OnNext;
             sC.SV.ShowResult();
@@ -33,6 +32,7 @@ namespace Stage.Controller
         private void OnNext()
         {
             sC.NextAction -= OnNext;
+            StageModel.Instance.Reset();
             TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
             StageModel.Instance.Save();
         }

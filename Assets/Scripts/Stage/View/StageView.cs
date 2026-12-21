@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Common.View;
+using Stage.Model;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,14 +17,20 @@ namespace Stage.View
         [SerializeField] private UIAnimation result;
         [SerializeField] private Image mask;
         [SerializeField] private Image nextButton;
+        [SerializeField] private Number shotNumber;
+        [SerializeField] private Number timeNumber;
+        [SerializeField] private Number imageShotNumber;
+        [SerializeField] private Number imageTargetShotNumber;
+        [SerializeField] private Number imageTimeNumber;
+        [SerializeField] private Number imageTargetTimeNumber;
+        [SerializeField] private Canvas resultCanvas;
 
         public void Initialize()
         {    
             PlayAnimation(tryAnimator, "Try");
             ghost.gameObject.SetActive(false);
             mask.gameObject.SetActive(false);
-            nextButton.gameObject.SetActive(false);
-            result.gameObject.SetActive(false);
+            resultCanvas.gameObject.SetActive(false);
         }
 
         public void UnsetTry()
@@ -78,9 +85,18 @@ namespace Stage.View
             for(int i = 0; i < buttonList.Count; i++)
                 buttonList[i].SetActive(false);
             yield return new WaitForSeconds(0.1f);
-            result.gameObject.SetActive(true);
-            result.PlayAnimation("Peak");
-            nextButton.gameObject.SetActive(true);
+            resultCanvas.gameObject.SetActive(true);
+            result.PlayAnimation(StageModel.Instance.EvaluateScore());
+            imageShotNumber.Set(StageModel.Instance.Shot);
+            imageTargetShotNumber.Set(StageModel.Instance.TargetShot);
+            imageTimeNumber.Set(StageModel.Instance.Time);
+            imageTargetTimeNumber.Set(StageModel.Instance.TargetTime);
+        }
+
+        public void SetData()
+        {
+            shotNumber.Set(StageModel.Instance.Shot);
+            timeNumber.Set(StageModel.Instance.Time);
         }
     }
 }
