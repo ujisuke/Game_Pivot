@@ -82,5 +82,15 @@ namespace Stage.Controller
         {
             StageModel.Instance.UpdateShot();
         }
+
+        public void UpdateCoin(bool isActive)
+        {
+            StageModel.Instance.UpdateCoin(isActive);
+        }
+
+        public void ResetModel()
+        {
+            StageModel.Instance.Reset();
+        }
     }
 }

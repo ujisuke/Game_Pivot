@@ -1,4 +1,5 @@
 using Common.Controller;
+using Stage.Controller;
 using Stage.Model;
 
 namespace Coin.Controller
@@ -8,7 +9,7 @@ namespace Coin.Controller
         protected override void OnEnable()
         {
             if(!isAfterHiding)
-                StageModel.Instance.UpdateCoin(true);
+                StageController.Instance.UpdateCoin(true);
             base.OnEnable();
         }
 
@@ -19,7 +20,7 @@ namespace Coin.Controller
 
         public override void OnDestroyObject()
         {
-            StageModel.Instance.UpdateCoin(false);
+            StageController.Instance.UpdateCoin(false);
             base.OnDestroyObject();
         }
     }

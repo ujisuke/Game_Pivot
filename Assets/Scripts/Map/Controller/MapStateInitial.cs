@@ -1,5 +1,6 @@
 using Common.Controller;
 using Setting.Controller;
+using Stage.Controller;
 using Transition.Controller;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,6 +14,7 @@ namespace Map.Controller
 
         public void OnEnter()
         {
+            StageController.Instance.ResetModel();
             mC.MV.Initialize();
             if(TransitionController.Instance == null)
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
