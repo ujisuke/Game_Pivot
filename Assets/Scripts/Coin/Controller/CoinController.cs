@@ -1,4 +1,5 @@
 using Common.Controller;
+using Stage.Controller;
 using Stage.Model;
 
 namespace Coin.Controller

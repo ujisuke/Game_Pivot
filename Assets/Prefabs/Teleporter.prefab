@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: -7960111561708114060, guid: ad1634f3f04c17647b633fceb4797a4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -195,5 +195,6 @@ MonoBehaviour:
   mV: {fileID: 47016451447682926}
   initializeDelay: 0
   destroyDelay: 0.2
+  IsHiding: 0
   pair: {fileID: 0}
   IsOnPlayer: 0

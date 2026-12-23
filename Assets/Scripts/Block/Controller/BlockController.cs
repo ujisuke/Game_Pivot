@@ -10,7 +10,7 @@ namespace Block.Controller
     {
         public override void OnPlayer()
         {
-            if(PlayerController.Instance.PM.IsBoosting || PivotController.Instance.IsOnInvincible)
+            if(PivotController.Instance == null || PlayerController.Instance.PM.IsBoosting || PivotController.Instance.IsOnInvincible)
                 DestroyedAction.Invoke();
             else
                 PlayerController.Instance.Dead();

@@ -25,6 +25,7 @@ namespace Common.View
         {
             dummyAnimator.speed = time < 0f ? 1f : 1f / time;
             dummyAnimator.Play(animationName);
+            image.sprite = dummy.sprite;
         }
 
         public void ScaleUp()

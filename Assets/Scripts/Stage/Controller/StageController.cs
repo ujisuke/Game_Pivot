@@ -17,8 +17,15 @@ namespace Stage.Controller
         public Action SettingAction;
         public Action CloseAction;
         public Action MapAction;
+        public Action RetryAction;
+        public Action NextAction;
         [HideInInspector] public bool IsOnUI = false;
         [HideInInspector] public bool IsSetting = false;
+        [SerializeField] private int targetShot = 0;
+        public int TargetShot => targetShot;
+        [SerializeField] private float targetTime = 0;
+        public float TargetTime => targetTime;
+
 
         private void Awake()
         {
@@ -59,6 +66,26 @@ namespace Stage.Controller
         public void InvokeMap()
         {
             MapAction.Invoke();
+        }
+
+        public void InvokeRetry()
+        {
+            RetryAction.Invoke();
+        }
+
+        public void InvokeNext()
+        {
+            NextAction.Invoke();
+        }
+
+        public void OneShot()
+        {
+            StageModel.Instance.UpdateShot();
+        }
+
+        public void ResetModel()
+        {
+            StageModel.Instance.Reset();
         }
     }
 }

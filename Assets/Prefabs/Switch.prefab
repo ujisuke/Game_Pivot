@@ -201,7 +201,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: 6049836891582480599, guid: b79fb8e9cf45b304c9382ab6db387664, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -311,6 +311,7 @@ MonoBehaviour:
   mV: {fileID: 1627517928871957206}
   initializeDelay: 0
   destroyDelay: 0.2
+  IsHiding: 0
   activatedObject: {fileID: 0}
   sV: {fileID: 6563013051716726382}
 --- !u!114 &6563013051716726382

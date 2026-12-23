@@ -17,13 +17,13 @@ namespace Map.View
 
         public void Initialize(bool isActive)
         {
-            gameObject.SetActive(isActive);
             player.gameObject.SetActive(false);
             explosion.gameObject.SetActive(false);
             underMask.gameObject.SetActive(isActive || underMask.gameObject.activeSelf);
             overMask.gameObject.SetActive(false);
             bubble.SetActive(isActive);
             icon.PlayAnimation("Hide");
+            gameObject.SetActive(isActive);
         }
 
         public void OnClick()

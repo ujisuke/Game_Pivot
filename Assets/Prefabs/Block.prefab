@@ -112,6 +112,7 @@ MonoBehaviour:
   mV: {fileID: 1627517928871957206}
   initializeDelay: 0
   destroyDelay: 0.6
+  IsHiding: 0
 --- !u!114 &1627517928871957206
 MonoBehaviour:
   m_ObjectHideFlags: 0

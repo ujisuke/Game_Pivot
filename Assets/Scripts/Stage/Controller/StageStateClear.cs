@@ -14,10 +14,11 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
-            StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
-            TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
+            sC.NextAction += OnNext;
+            sC.RetryAction += OnRetry;
             StageModel.Instance.Save();
+            sC.SV.ShowResult();
         }
 
         public void OnUpdate()
@@ -30,5 +31,19 @@ namespace Stage.Controller
           
         }
 
+        private void OnNext()
+        {
+            sC.NextAction -= OnNext;
+            sC.RetryAction -= OnRetry;
+            StageModel.Instance.Reset();
+            TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
+        }
+
+        private void OnRetry()
+        {
+            sC.NextAction -= OnNext;
+            sC.RetryAction -= OnRetry;
+            sC.SM.ChangeState(new StageStateTransition(sC, false));
+        }
     }
 }
