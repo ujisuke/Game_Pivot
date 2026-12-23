@@ -35,6 +35,7 @@ namespace Stage.Controller
         {
             StageModel.Instance.UpdateTime();
             sC.SV.SetData();
+            sC.SV.UpdateSide();
         }
 
         public void OnExit()

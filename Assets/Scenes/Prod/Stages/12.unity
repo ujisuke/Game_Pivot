@@ -9230,6 +9230,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 461269060770744838, guid: 220eae32867652f438a4f91a114a9835, type: 3}
+      propertyPath: targetShot
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 461269060770744838, guid: 220eae32867652f438a4f91a114a9835, type: 3}
+      propertyPath: targetTime
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 1759432117301496171, guid: 220eae32867652f438a4f91a114a9835, type: 3}
       propertyPath: m_CellGap.x
       value: 0

@@ -16,6 +16,8 @@ namespace Stage.Controller
         {
             PlayerController.Instance.InvokeStop();
             sC.NextAction += OnNext;
+            sC.RetryAction += OnRetry;
+            StageModel.Instance.Save();
             sC.SV.ShowResult();
         }
 
@@ -32,10 +34,16 @@ namespace Stage.Controller
         private void OnNext()
         {
             sC.NextAction -= OnNext;
+            sC.RetryAction -= OnRetry;
             StageModel.Instance.Reset();
             TransitionController.Instance.ChangeScene(StageModel.Instance.GetNextSceneName());
-            StageModel.Instance.Save();
         }
 
+        private void OnRetry()
+        {
+            sC.NextAction -= OnNext;
+            sC.RetryAction -= OnRetry;
+            sC.SM.ChangeState(new StageStateTransition(sC, false));
+        }
     }
 }

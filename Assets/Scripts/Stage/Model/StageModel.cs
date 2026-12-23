@@ -41,10 +41,10 @@ namespace Stage.Model
         public void Save()
         {
             int currentStage = int.Parse(StageController.Instance.gameObject.scene.name);
+            if(lastStageList.Contains(currentStage) && PlayerPrefs.GetInt("Stage", 0) == currentStage)
+                PlayerPrefs.SetString("IsUnlocking", "True");
             if(currentStage != 25 && currentStage == PlayerPrefs.GetInt("Stage", 0))
                 PlayerPrefs.SetInt("Stage", currentStage + 1);
-            if(lastStageList.Contains(currentStage) && PlayerPrefs.GetInt("Stage", 0) == currentStage + 1)
-                PlayerPrefs.SetString("IsUnlocking", "True");
         }
 
         public string GetNextSceneName()

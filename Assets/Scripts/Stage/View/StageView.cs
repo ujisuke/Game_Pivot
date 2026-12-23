@@ -24,6 +24,9 @@ namespace Stage.View
         [SerializeField] private Number imageTimeNumber;
         [SerializeField] private Number imageTargetTimeNumber;
         [SerializeField] private Canvas resultCanvas;
+        [SerializeField] private Animator side;
+        private float sideTime = 0f;
+        [SerializeField] private float sideDuration = 6f;
 
         public void Initialize()
         {    
@@ -97,6 +100,14 @@ namespace Stage.View
         {
             shotNumber.Set(StageModel.Instance.Shot);
             timeNumber.Set(StageModel.Instance.Time);
+        }
+
+        public void UpdateSide()
+        {
+            sideTime += Time.deltaTime;
+            if(sideTime > sideDuration * 4f)
+                sideTime = 0f;
+            side.Play(((int)(sideTime / sideDuration)).ToString());
         }
     }
 }
