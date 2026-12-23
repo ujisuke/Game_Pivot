@@ -14,7 +14,7 @@ namespace Map.Controller
 
         public void OnEnter()
         {
-            StageController.Instance.ResetModel();
+            StageController.Instance?.ResetModel();
             mC.MV.Initialize();
             if(TransitionController.Instance == null)
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);

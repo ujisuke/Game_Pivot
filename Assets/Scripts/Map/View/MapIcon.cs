@@ -28,7 +28,7 @@ namespace Map.View
         public void SetEnding()
         {
             currentStage = PlayerPrefs.GetInt("Stage", 0);
-            if(PlayerPrefs.GetInt("Stage", 0) == 25)
+            if(PlayerPrefs.GetString("IsCleared", "False") == "True")
                 iconBase.PlayAnimation("Idle");
             else
                 iconBase.PlayAnimation("Hide");            
