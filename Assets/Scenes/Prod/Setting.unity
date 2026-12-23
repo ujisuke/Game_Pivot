@@ -396,7 +396,19 @@ MonoBehaviour:
   m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 250928550}
+        m_TargetAssemblyTypeName: Setting.View.SettingView, Assembly-CSharp
+        m_MethodName: SetSEVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &77396449
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,7 +800,19 @@ MonoBehaviour:
   m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 250928550}
+        m_TargetAssemblyTypeName: Setting.View.SettingView, Assembly-CSharp
+        m_MethodName: SetMasterVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &250928549
 GameObject:
   m_ObjectHideFlags: 0
@@ -821,6 +845,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Setting.View.SettingView
   canvas: {fileID: 13192201}
+  master: {fileID: 146019257}
+  se: {fileID: 48458787}
+  bgm: {fileID: 420533168}
+  audioMixer: {fileID: 24100000, guid: 9b34b582342ce4047b52ec2df6d14873, type: 2}
 --- !u!114 &250928551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1069,7 +1097,19 @@ MonoBehaviour:
   m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 250928550}
+        m_TargetAssemblyTypeName: Setting.View.SettingView, Assembly-CSharp
+        m_MethodName: SetBGMVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &478631656
 GameObject:
   m_ObjectHideFlags: 0
