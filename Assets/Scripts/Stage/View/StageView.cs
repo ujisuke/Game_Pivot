@@ -34,6 +34,7 @@ namespace Stage.View
             ghost.gameObject.SetActive(false);
             mask.gameObject.SetActive(false);
             resultCanvas.gameObject.SetActive(false);
+            InitializeSide();
         }
 
         public void UnsetTry()
@@ -100,6 +101,12 @@ namespace Stage.View
         {
             shotNumber.Set(StageModel.Instance.Shot);
             timeNumber.Set(StageModel.Instance.Time);
+        }
+
+        public void InitializeSide()
+        {
+            sideTime = Random.Range(0,4);
+            UpdateSide();
         }
 
         public void UpdateSide()
