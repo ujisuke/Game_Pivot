@@ -1,4 +1,6 @@
 using Common.Controller;
+using Common.Cursor;
+using Common.View;
 using Player.Model;
 using Stage.Controller;
 using UnityEngine;
@@ -14,6 +16,7 @@ namespace Player.Controller
         
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Idle");
             controls = new Controls();
             controls.Enable();
             controls.UI.Click.performed += OnClick;
@@ -21,12 +24,20 @@ namespace Player.Controller
             pC.StopAction += OnStop;
             pC.PV.PlayAnimation("Idle");
             StageController.Instance.PlayFaceAnimation("Idle");
+            CursorAnimation.Instance.PlayAnimation("Idle");
         }
 
         public void OnUpdate()
         {
             if(StageController.Instance.IsSetting)
                 return;
+
+            if(StageController.Instance.IsOnProhibit)
+                CursorAnimation.Instance.PlayAnimation("Prohibit");
+            else if(StageController.Instance.IsOnInvincible)
+                CursorAnimation.Instance.PlayAnimation("IdleInvincible");
+            else
+                CursorAnimation.Instance.PlayAnimation("Idle");
 
             pC.PM.Move();
             pC.PV.Move(pC.PM.Velocity);
@@ -48,6 +59,8 @@ namespace Player.Controller
                 return;
             if(StageController.Instance.IsOnUI)
                 return;
+            if(StageController.Instance.IsOnProhibit)
+                return;
             pC.SM.ChangeState(new PlayerStateRotate(pC, true));
         }
 
@@ -56,6 +69,8 @@ namespace Player.Controller
             if(StageController.Instance.IsSetting)
                 return;
             if(StageController.Instance.IsOnUI)
+                return;
+            if(StageController.Instance.IsOnProhibit)
                 return;
             pC.SM.ChangeState(new PlayerStateRotate(pC, false));
         }

@@ -21,6 +21,8 @@ namespace Stage.Controller
         public Action NextAction;
         [HideInInspector] public bool IsOnUI = false;
         [HideInInspector] public bool IsSetting = false;
+        [HideInInspector] public bool IsOnProhibit = false;
+        [HideInInspector] public bool IsOnInvincible = false;
         [SerializeField] private int targetShot = 0;
         public int TargetShot => targetShot;
         [SerializeField] private float targetTime = 0;

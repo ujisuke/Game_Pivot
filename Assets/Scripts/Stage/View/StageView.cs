@@ -105,7 +105,7 @@ namespace Stage.View
 
         public void InitializeSide()
         {
-            sideTime = Random.Range(0,4);
+            sideTime = (int)Random.Range(0,4);
             UpdateSide();
         }
 

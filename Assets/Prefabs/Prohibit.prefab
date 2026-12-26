@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1198413156249187389}
   - component: {fileID: 2182342251719922365}
   - component: {fileID: 501076139587134642}
-  - component: {fileID: 4360854238668765515}
   - component: {fileID: 5810566693961834884}
   - component: {fileID: 6166546175209587588}
+  - component: {fileID: 8776046464643371918}
   m_Layer: 0
   m_Name: Prohibit
   m_TagString: Untagged
@@ -117,18 +117,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4360854238668765515
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2292681459869714842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a87f83b1c2663440ab2a36d8a4639a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Stage.Controller.IgnoreClick
 --- !u!61 &5810566693961834884
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -192,9 +180,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 4360854238668765515}
-          m_TargetAssemblyTypeName: Stage.Controller.IgnoreClick, Assembly-CSharp
-          m_MethodName: OnMouseEnter
+        - m_Target: {fileID: 8776046464643371918}
+          m_TargetAssemblyTypeName: Common.Controller.Area, Assembly-CSharp
+          m_MethodName: OnEnterProhibit
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -208,9 +196,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 4360854238668765515}
-          m_TargetAssemblyTypeName: Stage.Controller.IgnoreClick, Assembly-CSharp
-          m_MethodName: OnMouseExit
+        - m_Target: {fileID: 8776046464643371918}
+          m_TargetAssemblyTypeName: Common.Controller.Area, Assembly-CSharp
+          m_MethodName: OnExitProhibit
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -220,3 +208,15 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &8776046464643371918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2292681459869714842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09c4b928eeae0d4ba7370db4c52a581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Controller.Area

@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Stage.Controller;
 using Transition.Controller;
@@ -20,6 +21,7 @@ namespace Map.Controller
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
             if(SettingController.Instance == null)
                 SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);
+            SingletonAudio.Instance?.PlayBGM("Map");
             mC.SM.ChangeState(new MapStateIdle(mC));      
         }
 

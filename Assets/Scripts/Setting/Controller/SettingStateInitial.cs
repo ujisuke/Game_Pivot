@@ -10,6 +10,7 @@ namespace Setting.Controller
 
         public void OnEnter()
         {
+            sC.SV.Initialize();
             sC.SV.Close();
             sC.OpenAction += OnOpen;
         }

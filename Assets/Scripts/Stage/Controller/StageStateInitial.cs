@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Stage.Model;
 using Transition.Controller;
@@ -25,6 +26,10 @@ namespace Stage.Controller
             sC.SettingAction += OnSetting;
             sC.RetryAction += OnRetry;
             sC.SV.Initialize();
+            if(sC.gameObject.scene.name == "0")
+                SingletonAudio.Instance?.PlayBGM("0");
+            else 
+                SingletonAudio.Instance?.PlayBGM(((int.Parse(sC.gameObject.scene.name) - 1) / 5).ToString());
             if(TransitionController.Instance == null)
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
             if(SettingController.Instance == null)

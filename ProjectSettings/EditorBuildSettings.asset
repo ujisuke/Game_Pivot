@@ -9,14 +9,17 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/Prod/Logo.unity
+    guid: b0198ecaf5cf66a41855020891cd27d6
+  - enabled: 1
+    path: Assets/Scenes/Prod/Title.unity
+    guid: 0fae901acf193314e88f4cb464e8002d
+  - enabled: 1
     path: Assets/Scenes/Dev/TransitionTest.unity
     guid: 92a86673b95ec1b4eac5f19e32bdbef8
   - enabled: 1
     path: Assets/Scenes/Dev/StageTest.unity
     guid: f842da8d68c0cbd48b71203739429a84
-  - enabled: 1
-    path: Assets/Scenes/Prod/Title.unity
-    guid: 0fae901acf193314e88f4cb464e8002d
   - enabled: 1
     path: Assets/Scenes/Prod/Setting.unity
     guid: 8043c9817568d1e4eba5413e6b35457f

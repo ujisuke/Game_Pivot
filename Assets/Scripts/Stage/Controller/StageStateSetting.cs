@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Stage.Model;
 using Transition.Controller;
@@ -19,6 +20,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             sC.CloseAction += OnClose;
             sC.IsSetting = true;
             SettingController.Instance.InvokeOpen("Stage");

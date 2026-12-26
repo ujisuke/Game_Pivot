@@ -1,5 +1,6 @@
 using System;
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Transition.Controller;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Title.Controller
         {
             SettingController.Instance.InvokeOpen("Title");
             tC.CloseAction += OnClose;
+            SingletonAudio.Instance.PlaySE("Button");
         }
 
         public void OnUpdate()

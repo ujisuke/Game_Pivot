@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Stage.Model;
 using Transition.Controller;
 using UnityEngine;
@@ -53,6 +54,7 @@ namespace Stage.Controller
 
         private void OnRetry()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             sC.SM.ChangeState(new StageStateTransition(sC, true));
         }
     }

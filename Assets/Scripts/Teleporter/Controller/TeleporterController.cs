@@ -7,15 +7,16 @@ using UnityEngine;
 
 namespace Teleporter.Controller
 {
-    public class TeleporteController : HittableObjectController
+    public class TeleporterController : HittableObjectController
     {
-        [SerializeField] private TeleporteController pair;
+        [SerializeField] private TeleporterController pair;
         [HideInInspector] public bool IsOnPlayer = false;
 
         public override void OnPlayer()
         {
             if(!IsOnPlayer)
             {
+                SingletonAudio.Instance.PlaySE("Teleporter");
                 pair.IsOnPlayer = true;
                 PlayerController.Instance.Teleport(pair.transform.position);
                 StartCoroutine(ResetCoroutine());

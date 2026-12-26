@@ -1,3 +1,4 @@
+using Common.View;
 using Setting.Controller;
 using Transition.Controller;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Ending.Controller
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
             if(SettingController.Instance == null)
                 SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);  
+            SingletonAudio.Instance?.PlayBGM("Ending");
         }
     }
 }

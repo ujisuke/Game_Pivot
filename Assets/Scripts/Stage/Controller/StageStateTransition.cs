@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Player.Controller;
 using Stage.Model;
 using Transition.Controller;
@@ -24,6 +25,7 @@ namespace Stage.Controller
                 PlayerController.Instance.InvokeStop();
             StageModel.Instance.Reset();
             TransitionController.Instance.ReloadScene();
+            SingletonAudio.Instance.PlaySE("Retry");
         }
 
         public void OnUpdate()

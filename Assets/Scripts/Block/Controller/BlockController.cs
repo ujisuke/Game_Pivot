@@ -11,7 +11,10 @@ namespace Block.Controller
         public override void OnPlayer()
         {
             if(PivotController.Instance == null || PlayerController.Instance.PM.IsBoosting || PivotController.Instance.IsOnInvincible)
+            {
+                SingletonAudio.Instance.PlaySE("Block");
                 DestroyedAction.Invoke();
+            }
             else
                 PlayerController.Instance.Dead();
         }

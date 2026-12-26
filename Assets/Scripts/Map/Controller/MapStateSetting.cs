@@ -1,5 +1,6 @@
 using System;
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Transition.Controller;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace Map.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             SettingController.Instance.InvokeOpen("Map");
             mC.CloseAction += OnClose;
         }

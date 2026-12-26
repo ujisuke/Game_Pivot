@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Player.Controller;
 using Stage.Model;
 using Transition.Controller;
@@ -14,6 +15,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             StageModel.Instance.Reset();
             PlayerController.Instance.InvokeStop();
             TransitionController.Instance.ChangeScene("Map");

@@ -1,4 +1,6 @@
+using Common.View;
 using Invincible.Controller;
+using Stage.Controller;
 using UnityEngine;
 
 namespace Player.Controller
@@ -12,18 +14,8 @@ namespace Player.Controller
         private void Start()
         {
             Instance = this;
-        }
-
-        public void OnTriggerEnter2D(Collider2D collision)
-        {
-            if(collision.GetComponent<InvincibleController>())
-                isOnInvincible = true;
-        }
-
-        public void OnTriggerExit2D(Collider2D collision)
-        {
-            if(collision.GetComponent<InvincibleController>())
-                isOnInvincible = false;
+            isOnInvincible = StageController.Instance.IsOnInvincible;
+            SingletonAudio.Instance.PlaySE(isOnInvincible ? "Invincible" : "Rotate");
         }
     }
 }

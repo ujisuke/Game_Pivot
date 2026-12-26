@@ -11,15 +11,14 @@ namespace Player.View
         [SerializeField] private RadiusLine radiusLine;
         [SerializeField] private GameObject rail;
         [SerializeField] private GameObject explosion;
+        [SerializeField] private GameObject energy;
         private PlayerController pC;
-        private Vector2 originalScale;
         private Vector2 oldPivotPosition = new(-100f, -100f);
         private bool oldIsLeftRotate = false;
 
         public void Initialize(PlayerController pC)
         {
             this.pC = pC;
-            originalScale = transform.localScale;
         }
 
         public void Move(Vector2 velocity)
@@ -35,6 +34,7 @@ namespace Player.View
             oldPivotPosition = newPivotPosition;
             oldIsLeftRotate = pC.PM.IsLeftRotate;
             radiusLine.Make(newPivotPosition);
+            energy.SetActive(true);
         }
 
         private void SetAngle(Vector2 newPivotPosition)
@@ -61,6 +61,7 @@ namespace Player.View
         public void StopRotate()
         {
             radiusLine.DestroyLine();
+            energy.SetActive(false);
         }
 
         public void DestroyObject(float delay)
