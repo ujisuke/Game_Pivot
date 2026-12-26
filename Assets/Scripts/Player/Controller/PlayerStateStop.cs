@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.Cursor;
 using Stage.Controller;
 using Stage.Model;
 
@@ -11,7 +12,7 @@ namespace Player.Controller
         
         public void OnEnter()
         {
-
+            CursorAnimation.Instance.PlayAnimation("Idle");
         }
 
         public void OnUpdate()

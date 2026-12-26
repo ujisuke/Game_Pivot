@@ -1,4 +1,6 @@
 using Common.Controller;
+using Common.Cursor;
+using Common.View;
 using Stage.Controller;
 using Stage.Model;
 
@@ -11,6 +13,8 @@ namespace Player.Controller
         
         public void OnEnter()
         {
+            CursorAnimation.Instance.PlayAnimation("Idle");
+            SingletonAudio.Instance.PlaySE("Destroyed");
             StageController.Instance.PlayFaceAnimation("Destroyed");
             StageController.Instance.InvokePlayerDestroyed();
             pC.OnDestroyObject();

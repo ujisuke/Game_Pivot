@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Player.Controller;
 using Stage.Model;
 using Transition.Controller;
@@ -33,6 +34,7 @@ namespace Stage.Controller
 
         private void OnNext()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             sC.NextAction -= OnNext;
             sC.RetryAction -= OnRetry;
             StageModel.Instance.Reset();
@@ -41,6 +43,7 @@ namespace Stage.Controller
 
         private void OnRetry()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             sC.NextAction -= OnNext;
             sC.RetryAction -= OnRetry;
             sC.SM.ChangeState(new StageStateTransition(sC, false));

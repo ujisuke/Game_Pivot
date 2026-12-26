@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Setting.Controller;
 using Transition.Controller;
 using UnityEngine;
@@ -16,7 +17,8 @@ namespace Title.Controller
             if(TransitionController.Instance == null)
                 SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
             if(SettingController.Instance == null)
-                SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);      
+                SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);    
+            SingletonAudio.Instance?.PlayBGM("Title");  
             tC.SM.ChangeState(new TitleStateIdle(tC));      
         }
 

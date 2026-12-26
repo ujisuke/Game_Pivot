@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Stage.Controller;
 using Stage.Model;
 
@@ -15,6 +16,7 @@ namespace Coin.Controller
 
         public override void OnPlayer()
         {
+            SingletonAudio.Instance.PlaySE("Coin");
             DestroyedAction.Invoke();
         }
 

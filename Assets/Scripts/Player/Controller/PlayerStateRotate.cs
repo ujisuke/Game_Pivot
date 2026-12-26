@@ -1,4 +1,6 @@
 using Common.Controller;
+using Common.Cursor;
+using Common.View;
 using Player.Model;
 using Stage.Controller;
 using UnityEngine;
@@ -35,6 +37,19 @@ namespace Player.Controller
         {
             if(StageController.Instance.IsSetting)
                 return;
+
+            if(StageController.Instance.IsOnProhibit)
+                CursorAnimation.Instance.PlayAnimation("Prohibit");
+            else if(!pC.PM.CanBeNewPivot(Mouse.current.position.value, true) || !pC.PM.CanBeNewPivot(Mouse.current.position.value, false))
+                if(StageController.Instance.IsOnInvincible)
+                    CursorAnimation.Instance.PlayAnimation("ReleaseInvincible");
+                else
+                    CursorAnimation.Instance.PlayAnimation("Release");
+            else if(StageController.Instance.IsOnInvincible)
+                CursorAnimation.Instance.PlayAnimation("IdleInvincible");
+            else
+                CursorAnimation.Instance.PlayAnimation("Idle");
+
             pC.PM.Rotate(pC.transform.position);
             pC.PV.Rotate(pC.PM.PivotPosition, pC.PM.Angle);
             pC.PM.SetBoost(false);
@@ -58,6 +73,11 @@ namespace Player.Controller
                 return;
             if(StageController.Instance.IsOnUI)
                 return;
+            if(StageController.Instance.IsOnProhibit)
+            {
+                SingletonAudio.Instance.PlaySE("Prohibit");
+                return;
+            }
             if(pC.PM.CanBeNewPivot(Mouse.current.position.value, true))
                 pC.SM.ChangeState(new PlayerStateRotate(pC, true));
             else
@@ -70,6 +90,11 @@ namespace Player.Controller
                 return;
             if(StageController.Instance.IsOnUI)
                 return;
+            if(StageController.Instance.IsOnProhibit)
+            {
+                SingletonAudio.Instance.PlaySE("Prohibit");
+                return;
+            }
             if(pC.PM.CanBeNewPivot(Mouse.current.position.value, false))
                 pC.SM.ChangeState(new PlayerStateRotate(pC, false));
             else

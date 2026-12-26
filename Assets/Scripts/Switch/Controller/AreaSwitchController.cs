@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Common.Controller;
+using Common.View;
 using Switch.View;
 using UnityEngine;
 
@@ -19,6 +20,7 @@ namespace Switch.Controller
         
         public override void OnPlayer()
         {
+            SingletonAudio.Instance.PlaySE("Switch");
             aSV.OnDestroyObject(activatedObjectList);
             DestroyedAction.Invoke();
         }

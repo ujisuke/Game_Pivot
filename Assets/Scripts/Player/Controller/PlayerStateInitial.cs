@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.Cursor;
 using Player.Model;
 using Stage.Controller;
 using Stage.Model;
@@ -20,6 +21,7 @@ namespace Player.Controller
             controls.UI.Click.performed += OnClick;
             controls.UI.RightClick.performed += OnRightClick;
             pC.StopAction += OnStop;
+            CursorAnimation.Instance.PlayAnimation("Idle");
         }
 
         public void OnUpdate()

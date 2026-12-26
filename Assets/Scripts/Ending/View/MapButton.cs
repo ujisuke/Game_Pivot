@@ -1,3 +1,4 @@
+using Common.View;
 using Setting.Controller;
 using Transition.Controller;
 using UnityEngine;
@@ -17,6 +18,7 @@ namespace Ending.View
 
         public void BackToMap()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             mask.gameObject.SetActive(true);
             TransitionController.Instance.ChangeScene("Map");
         }

@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Map.Controller;
 using Stage.Controller;
 using Title.Controller;
@@ -19,6 +20,7 @@ namespace Setting.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             sC.SV.Close();
             if(sceneName == "Title")
                 TitleController.Instance.InvokeClose();

@@ -10,6 +10,11 @@ namespace Common.View
         [SerializeField] private Animator dummyAnimator;
         Vector2 originalScale;
 
+        private void Awake()
+        {
+            originalScale = image.rectTransform.localScale;
+        }
+
         private void Update()
         {
             if(dummy.enabled)
@@ -30,7 +35,6 @@ namespace Common.View
 
         public void ScaleUp()
         {
-            originalScale = image.rectTransform.localScale;
             image.rectTransform.localScale *= 1.1f;
         }
 

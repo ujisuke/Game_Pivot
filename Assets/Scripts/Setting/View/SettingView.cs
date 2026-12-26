@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Common.View;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -11,6 +13,13 @@ namespace Setting.View
         [SerializeField] private Slider se;
         [SerializeField] private Slider bgm;
         [SerializeField] private AudioMixer audioMixer;
+        [SerializeField] private List<UIAnimation> knobList = new();
+
+        public void Initialize()
+        {
+            foreach(UIAnimation knob in knobList)
+                knob.PlayAnimation("Rotate");
+        }
 
         public void Open()
         {
@@ -42,6 +51,11 @@ namespace Setting.View
             PlayerPrefs.SetFloat(name, linear);
             float decibel = linear <= 0f ? -80f : 20f * (Mathf.Log10(linear) + 1);
             audioMixer.SetFloat(name, decibel);
+        }
+
+        public void PlaySE()
+        {
+            SingletonAudio.Instance.PlaySE("Button");
         }
 
     }

@@ -1,4 +1,5 @@
 using Common.Controller;
+using Common.View;
 using Transition.Controller;
 
 namespace Map.Controller
@@ -10,6 +11,7 @@ namespace Map.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance.PlaySE("Button");
             TransitionController.Instance.ChangeScene("Ending");
         }
 
