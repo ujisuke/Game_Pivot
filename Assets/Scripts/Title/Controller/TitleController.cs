@@ -1,5 +1,6 @@
 using System;
 using Common.Controller;
+using Title.View;
 using UnityEngine;
 
 namespace Title.Controller
@@ -13,6 +14,8 @@ namespace Title.Controller
         public Action MapAction;
         public Action SettingAction;
         public Action ExitAction;
+        [SerializeField] private TitleView tV;
+        public TitleView TV => tV;
 
         private void Start()
         {
