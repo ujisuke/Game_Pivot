@@ -111,14 +111,14 @@ namespace Stage.View
 
         public void InitializeSide()
         {
-            sideTime = (int)Random.Range(0,4) * sideDuration;
+            sideTime = (int)Random.Range(0,9) * sideDuration;
             UpdateSide();
         }
 
         public void UpdateSide()
         {
             sideTime += Time.deltaTime;
-            if(sideTime > sideDuration * 4f)
+            if(sideTime > sideDuration * 9f)
                 sideTime = 0f;
             side.Play(((int)(sideTime / sideDuration)).ToString());
         }
