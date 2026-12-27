@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Common.View;
 using UnityEngine;
@@ -14,11 +15,15 @@ namespace Setting.View
         [SerializeField] private Slider bgm;
         [SerializeField] private AudioMixer audioMixer;
         [SerializeField] private List<UIAnimation> knobList = new();
+        [SerializeField] private UIAnimation image;
+        [SerializeField] private Image mask;
+        private bool isUp = true;
 
         public void Initialize()
         {
             foreach(UIAnimation knob in knobList)
                 knob.PlayAnimation("Rotate");
+            mask.enabled = false;
         }
 
         public void Open()
@@ -56,6 +61,27 @@ namespace Setting.View
         public void PlaySE()
         {
             SingletonAudio.Instance.PlaySE("Button");
+        }
+
+        public void UpdateImage()
+        {
+            StartCoroutine(ImageCoroutine());
+        }
+
+        private IEnumerator ImageCoroutine()
+        {
+            if(isUp)
+                image.PlayAnimation("Down");
+            else
+                image.PlayAnimation("Up");
+            mask.enabled = true;
+            yield return new WaitForSeconds(0.6f);
+            if(isUp)
+                image.PlayAnimation("DownIdle");
+            else
+                image.PlayAnimation("UpIdle");
+            isUp = !isUp;
+            mask.enabled = false;
         }
 
     }

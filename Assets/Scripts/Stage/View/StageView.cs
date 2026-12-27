@@ -29,8 +29,11 @@ namespace Stage.View
         [SerializeField] private float sideDuration = 6f;
 
         public void Initialize()
-        {    
-            PlayAnimation(tryAnimator, "Try");
+        {
+            if(PlayerPrefs.GetString("Localize", "EN") == "JP")    
+                PlayAnimation(tryAnimator, "TryJP");
+            else
+                PlayAnimation(tryAnimator, "TryEN");
             ghost.gameObject.SetActive(false);
             mask.gameObject.SetActive(false);
             resultCanvas.gameObject.SetActive(false);
@@ -75,7 +78,10 @@ namespace Stage.View
             tryAnimator.gameObject.SetActive(true);
             for(int i = 0; i < buttonList.Count; i++)
                 buttonList[i].SetActive(false);
-            PlayAnimation(tryAnimator, "Retry");
+            if(PlayerPrefs.GetString("Localize", "EN") == "JP")    
+                PlayAnimation(tryAnimator, "RetryJP");
+            else
+                PlayAnimation(tryAnimator, "RetryEN");
         }
 
         public void ShowResult()
@@ -105,7 +111,7 @@ namespace Stage.View
 
         public void InitializeSide()
         {
-            sideTime = (int)Random.Range(0,4);
+            sideTime = (int)Random.Range(0,4) * sideDuration;
             UpdateSide();
         }
 

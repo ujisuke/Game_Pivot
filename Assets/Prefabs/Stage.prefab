@@ -440,6 +440,7 @@ GameObject:
   - component: {fileID: 6908104933606374916}
   - component: {fileID: 4077341733988378072}
   - component: {fileID: 8760455044632885594}
+  - component: {fileID: 9029721251010020770}
   m_Layer: 5
   m_Name: NextButton
   m_TagString: Untagged
@@ -657,6 +658,19 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &9029721251010020770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423306643109302624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c81a5614917ff40b276f7f86a1ffde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.Localize
+  uiAnimation: {fileID: 6908104933606374916}
 --- !u!1 &608242698053010959
 GameObject:
   m_ObjectHideFlags: 0
@@ -4118,6 +4132,7 @@ GameObject:
   - component: {fileID: 558926279527629679}
   - component: {fileID: 6044614467282040397}
   - component: {fileID: 315333054022408485}
+  - component: {fileID: 6713649675091450168}
   m_Layer: 5
   m_Name: SettingButton
   m_TagString: Untagged
@@ -4335,6 +4350,19 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &6713649675091450168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3737978841196216245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c81a5614917ff40b276f7f86a1ffde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.Localize
+  uiAnimation: {fileID: 558926279527629679}
 --- !u!1 &3826361296240097925
 GameObject:
   m_ObjectHideFlags: 0
@@ -7150,6 +7178,7 @@ GameObject:
   - component: {fileID: 2443009238455097745}
   - component: {fileID: 1146063570847358016}
   - component: {fileID: 5033960714827751458}
+  - component: {fileID: 1149907954996601900}
   m_Layer: 5
   m_Name: RetryButton
   m_TagString: Untagged
@@ -7367,6 +7396,19 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1149907954996601900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7675167902272394844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c81a5614917ff40b276f7f86a1ffde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.Localize
+  uiAnimation: {fileID: 2443009238455097745}
 --- !u!1 &7725983080549017434
 GameObject:
   m_ObjectHideFlags: 0
@@ -7990,6 +8032,8 @@ MonoBehaviour:
   sV: {fileID: 8778849226097002397}
   IsOnUI: 0
   IsSetting: 0
+  IsOnProhibit: 0
+  IsOnInvincible: 0
   targetShot: 0
   targetTime: 0
 --- !u!114 &7671369555386318031
@@ -8050,6 +8094,7 @@ GameObject:
   - component: {fileID: 1538143172061858351}
   - component: {fileID: 6812255499673606871}
   - component: {fileID: 7538718967996819003}
+  - component: {fileID: 2675318948772244430}
   m_Layer: 5
   m_Name: MapButton
   m_TagString: Untagged
@@ -8267,6 +8312,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a87f83b1c2663440ab2a36d8a4639a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stage.Controller.IgnoreClick
+--- !u!114 &2675318948772244430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8126297218798243057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c81a5614917ff40b276f7f86a1ffde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.Localize
+  uiAnimation: {fileID: 1538143172061858351}
 --- !u!1 &8136961682828687981
 GameObject:
   m_ObjectHideFlags: 0
@@ -8550,6 +8608,7 @@ GameObject:
   - component: {fileID: 2423219165846116968}
   - component: {fileID: 1220985280102199700}
   - component: {fileID: 141778270339729049}
+  - component: {fileID: 2818660271037434689}
   m_Layer: 5
   m_Name: RetryButton
   m_TagString: Untagged
@@ -8767,6 +8826,19 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &2818660271037434689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8386995316873644283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c81a5614917ff40b276f7f86a1ffde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.View.Localize
+  uiAnimation: {fileID: 2423219165846116968}
 --- !u!1 &8632260676245798555
 GameObject:
   m_ObjectHideFlags: 0
