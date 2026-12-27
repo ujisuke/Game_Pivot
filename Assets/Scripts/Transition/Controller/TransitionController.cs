@@ -1,4 +1,5 @@
 using Ending.Controller;
+using Logo.Controller;
 using Map.Controller;
 using Stage.Controller;
 using Title.Controller;
@@ -24,6 +25,8 @@ namespace Transition.Controller
                 tV.CurrentSceneName = StageController.Instance.gameObject.scene.name;
             else if(EndingController.Instance != null)
                 tV.CurrentSceneName = EndingController.Instance.gameObject.scene.name;
+            else if(LogoController.Instance != null)
+                tV.CurrentSceneName = LogoController.Instance.gameObject.scene.name;
         }
 
         public void ChangeScene(string to, bool isInitial = false)

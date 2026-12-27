@@ -1,4 +1,5 @@
 using System.Collections;
+using Transition.Controller;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,7 +22,7 @@ namespace Logo.View
             yield return new WaitForSeconds(2f);
             canvas.enabled = false;
             yield return new WaitForSeconds(1f);
-            SceneManager.LoadScene("Title");
+            TransitionController.Instance.ChangeScene("Title");
         }
     }
 }
