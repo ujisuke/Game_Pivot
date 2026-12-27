@@ -19,7 +19,7 @@ namespace Title.Controller
 
         public void OnUpdate()
         {
-            
+            tC.TV.Rotate();
         }
 
         public void OnExit()

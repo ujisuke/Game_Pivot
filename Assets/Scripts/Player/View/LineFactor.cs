@@ -19,7 +19,7 @@ namespace Player.View
             int i = 0;
             while(true)
             {
-                spriteRenderer.color = i == number ? new Color(0f, 0f, 0f, 0f) : new Color(1f, 1f, 1f, 1f);
+                spriteRenderer.enabled = i != number;
                 i = (i + 1) % count;  
                 yield return new WaitForSeconds(blinkDuration);              
             }

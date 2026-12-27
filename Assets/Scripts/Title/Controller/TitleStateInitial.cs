@@ -19,6 +19,7 @@ namespace Title.Controller
             if(SettingController.Instance == null)
                 SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);    
             SingletonAudio.Instance?.PlayBGM("Title");  
+            tC.TV.Initialize();
             tC.SM.ChangeState(new TitleStateIdle(tC));      
         }
 
