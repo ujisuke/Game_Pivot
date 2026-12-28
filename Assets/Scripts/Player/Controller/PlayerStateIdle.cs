@@ -60,7 +60,10 @@ namespace Player.Controller
             if(StageController.Instance.IsOnUI)
                 return;
             if(StageController.Instance.IsOnProhibit)
+            {
+                SingletonAudio.Instance.PlaySE("Prohibit");
                 return;
+            }
             pC.SM.ChangeState(new PlayerStateRotate(pC, true));
         }
 
@@ -71,7 +74,10 @@ namespace Player.Controller
             if(StageController.Instance.IsOnUI)
                 return;
             if(StageController.Instance.IsOnProhibit)
+            {
+                SingletonAudio.Instance.PlaySE("Prohibit");
                 return;
+            }
             pC.SM.ChangeState(new PlayerStateRotate(pC, false));
         }
 

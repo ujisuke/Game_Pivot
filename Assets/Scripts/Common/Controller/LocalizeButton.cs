@@ -9,7 +9,7 @@ namespace Common.Controller
         [SerializeField] private UIAnimation anotherButton;
         [SerializeField] private string language;
 
-        private void Awake()
+        private void Update()
         {
             if(PlayerPrefs.GetString("Localize", "EN") == language)
                 button.PlayAnimation("True");
