@@ -64,6 +64,7 @@ namespace Player.Controller
             controls.UI.ScrollWheel.performed -= OnScroll;
             pC.StopAction -= OnStop;
             controls.Disable();
+            pC.PM.StopBoost();
             pC.PV.StopRotate();
         }
 

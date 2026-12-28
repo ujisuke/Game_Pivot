@@ -8,14 +8,18 @@ namespace Block.Controller
 {
     public class BlockController : HittableObjectController
     {
+        [SerializeField] private GameObject explosion;
+        [SerializeField] private float distance = 1f;
+
         public override void OnPlayer()
         {
-            if(PivotController.Instance == null || PlayerController.Instance.PM.IsBoosting || PivotController.Instance.IsOnInvincible)
+            if(PlayerController.Instance.PM.IsBoosting || (PivotController.Instance != null && PivotController.Instance.IsOnInvincible))
             {
+                explosion.SetActive(true);
                 SingletonAudio.Instance.PlaySE("Block");
                 DestroyedAction.Invoke();
             }
-            else
+            else if(Vector2.Distance(PlayerController.Instance.transform.position, transform.position) <= distance)
                 PlayerController.Instance.Dead();
         }
     }

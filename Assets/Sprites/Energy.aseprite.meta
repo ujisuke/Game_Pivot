@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.27272728, y: 0.8888889}
+    pivot: {x: 0.3076923, y: 0.8181818}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,8 +137,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 11
-      height: 9
+      width: 13
+      height: 11
     spriteID: 19e467a50634e884085f36896ecfffb9
     spriteBone: []
     spriteOutline: []
@@ -150,16 +150,16 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.27272728, y: 0.8888889}
+    pivot: {x: 0.3076923, y: 0.8181818}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 21
-      width: 11
-      height: 9
+      y: 23
+      width: 13
+      height: 11
     spriteID: 625472e9b53496d4c8a46098dbf542e3
     spriteBone: []
     spriteOutline: []
@@ -168,19 +168,19 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 21}
+    uvTransform: {x: 4, y: 23}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.27272728, y: 0.8888889}
+    pivot: {x: 0.3076923, y: 0.8181818}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
       x: 4
-      y: 38
-      width: 11
-      height: 9
+      y: 42
+      width: 13
+      height: 11
     spriteID: bb797edde62d1bc448c62364c0e81bd8
     spriteBone: []
     spriteOutline: []
@@ -189,7 +189,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 38}
+    uvTransform: {x: 4, y: 42}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -211,8 +211,8 @@ ScriptedImporter:
       cellRect:
         x: 5
         y: 0
-        width: 11
-        height: 9
+        width: 13
+        height: 11
       spriteId: 19e467a50634e884085f36896ecfffb9
     - name: Frame_1
       frameIndex: 1
@@ -220,8 +220,8 @@ ScriptedImporter:
       cellRect:
         x: 5
         y: 0
-        width: 11
-        height: 9
+        width: 13
+        height: 11
       spriteId: 625472e9b53496d4c8a46098dbf542e3
     - name: Frame_2
       frameIndex: 2
@@ -229,8 +229,8 @@ ScriptedImporter:
       cellRect:
         x: 5
         y: 0
-        width: 11
-        height: 9
+        width: 13
+        height: 11
       spriteId: bb797edde62d1bc448c62364c0e81bd8
     linkedCells: []
     tileCells: []
@@ -265,5 +265,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 16, y: 16}
+  canvasSize: {x: 18, y: 18}
   previousTextureSize: {x: 32, y: 64}

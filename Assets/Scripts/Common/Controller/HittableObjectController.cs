@@ -1,5 +1,6 @@
 using Common.View;
 using Player.Controller;
+using Player.View;
 using UnityEngine;
 
 namespace Common.Controller

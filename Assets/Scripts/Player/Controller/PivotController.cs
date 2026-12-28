@@ -17,5 +17,11 @@ namespace Player.Controller
             isOnInvincible = StageController.Instance.IsOnInvincible;
             SingletonAudio.Instance.PlaySE(isOnInvincible ? "Invincible" : "Rotate");
         }
+
+        private void OnDestroy()
+        {
+            if(Instance == this)
+               Instance = null;
+        }
     }
 }
