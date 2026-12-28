@@ -28,9 +28,12 @@ namespace Player.Controller
             controls.UI.RightClick.performed += OnRightClick;
             controls.UI.ScrollWheel.performed += OnScroll;
             pC.StopAction += OnStop;
-            pC.PV.PlayAnimation("Rotate");
             pC.PV.InitializeToRotate(pC.PM.PivotPosition);
             StageController.Instance.PlayFaceAnimation("Rotate");
+            if(StageController.Instance.IsOnInvincible)
+                pC.PV.PlayAnimation("InvincibleRotate");
+            else 
+                pC.PV.PlayAnimation("Rotate");
         }
 
         public void OnUpdate()

@@ -10,11 +10,14 @@ namespace Player.Controller
         public static PivotController Instance { get; private set; }
         private bool isOnInvincible = false;
         public bool IsOnInvincible => isOnInvincible;
+        [SerializeField] private Animator animator;
 
         private void Start()
         {
             Instance = this;
             isOnInvincible = StageController.Instance.IsOnInvincible;
+            if(isOnInvincible)
+                animator.Play("InvincibleIdle");
             SingletonAudio.Instance.PlaySE(isOnInvincible ? "Invincible" : "Rotate");
         }
 

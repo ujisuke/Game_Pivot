@@ -129,3 +129,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.View.LineFactor
   blinkDuration: 0.1
   spriteRenderer: {fileID: 6011077654493906625}
+  animator: {fileID: -58271670833428257}
