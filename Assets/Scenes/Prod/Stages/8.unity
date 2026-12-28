@@ -15683,6 +15683,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1.53
       objectReference: {fileID: 0}
+    - target: {fileID: 9159780974968945628, guid: 220eae32867652f438a4f91a114a9835, type: 3}
+      propertyPath: myCollider
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3205781288785131278, guid: 220eae32867652f438a4f91a114a9835, type: 3}

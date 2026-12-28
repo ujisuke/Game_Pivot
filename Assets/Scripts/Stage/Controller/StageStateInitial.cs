@@ -17,6 +17,7 @@ namespace Stage.Controller
 
         public void OnEnter()
         {
+            SingletonAudio.Instance?.Initialze();
             StageModel.Instance.SetData(sC.TargetShot, sC.TargetTime);
             controls = new Controls();
             controls.Enable();

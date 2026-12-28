@@ -24,6 +24,9 @@ namespace Setting.View
             foreach(UIAnimation knob in knobList)
                 knob.PlayAnimation("Rotate");
             mask.enabled = false;
+            SetSlider("Master", master);
+            SetSlider("SE", se);
+            SetSlider("BGM", bgm);
         }
 
         public void Open()
@@ -58,9 +61,14 @@ namespace Setting.View
             audioMixer.SetFloat(name, decibel);
         }
 
-        public void PlaySE()
+        public void PlayButtonSE()
         {
             SingletonAudio.Instance.PlaySE("Button");
+        }
+
+        public void PlayCloseSE()
+        {
+            SingletonAudio.Instance.PlaySE("Close");
         }
 
         public void UpdateImage()

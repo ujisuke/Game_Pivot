@@ -54,5 +54,10 @@ namespace Player.Model
         {
             boostCount = isBoost ? 0.1f : math.max(boostCount - Time.deltaTime, 0f);
         }
+
+        public void StopBoost()
+        {
+            boostCount = 0f;
+        }
     }
 }

@@ -21,7 +21,5 @@ namespace Switch.View
             activatedObject.gameObject.SetActive(true);
             Destroy(spriteAnimator.gameObject);
         }
-
-
     }
 }
