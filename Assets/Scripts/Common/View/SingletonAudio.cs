@@ -23,13 +23,12 @@ namespace Common.View
 
         public void PlaySE(string name)
         {
-            seSource.PlayOneShot(seClipList[seList.IndexOf(name)], seSource.volume * 0.1f);
+            seSource.PlayOneShot(seClipList[seList.IndexOf(name)]);
         }
 
         public void PlayBGM(string name)
         {
-            return;
-            AudioClip newClip = bgmClipList[seList.IndexOf(name)];
+            AudioClip newClip = bgmClipList[bgmList.IndexOf(name)];
             if(bgmSource.clip == newClip)
                 return;
             bgmSource.clip = newClip;

@@ -24,6 +24,9 @@ namespace Setting.View
             foreach(UIAnimation knob in knobList)
                 knob.PlayAnimation("Rotate");
             mask.enabled = false;
+            SetSlider("Master", master);
+            SetSlider("SE", se);
+            SetSlider("BGM", bgm);
         }
 
         public void Open()
