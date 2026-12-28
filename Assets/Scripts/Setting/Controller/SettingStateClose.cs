@@ -20,7 +20,6 @@ namespace Setting.Controller
 
         public void OnEnter()
         {
-            SingletonAudio.Instance.PlaySE("Button");
             sC.SV.Close();
             if(sceneName == "Title")
                 TitleController.Instance.InvokeClose();

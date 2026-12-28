@@ -58,9 +58,14 @@ namespace Setting.View
             audioMixer.SetFloat(name, decibel);
         }
 
-        public void PlaySE()
+        public void PlayButtonSE()
         {
             SingletonAudio.Instance.PlaySE("Button");
+        }
+
+        public void PlayCloseSE()
+        {
+            SingletonAudio.Instance.PlaySE("Close");
         }
 
         public void UpdateImage()

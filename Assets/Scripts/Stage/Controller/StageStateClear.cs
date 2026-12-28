@@ -20,6 +20,7 @@ namespace Stage.Controller
             sC.RetryAction += OnRetry;
             StageModel.Instance.Save();
             sC.SV.ShowResult();
+            SingletonAudio.Instance.PlaySE("Clear");
         }
 
         public void OnUpdate()
@@ -43,7 +44,6 @@ namespace Stage.Controller
 
         private void OnRetry()
         {
-            SingletonAudio.Instance.PlaySE("Button");
             sC.NextAction -= OnNext;
             sC.RetryAction -= OnRetry;
             sC.SM.ChangeState(new StageStateTransition(sC, false));

@@ -22,6 +22,7 @@ namespace Common.Controller
             PlayerPrefs.SetString("Localize", language);
             button.PlayAnimation("True");
             anotherButton.PlayAnimation("False");
+            SingletonAudio.Instance.PlaySE("Button");
         }
     }
 }
