@@ -15,7 +15,7 @@ namespace Player.View
         public void Initialize(int number, int count)
         {
             StartCoroutine(BlinkCoroutine(number, count));
-            if(StageController.Instance.IsOnInvincible)
+            if(StageController.Instance != null && StageController.Instance.IsOnInvincible)
                 animator.Play("InvincibleIdle");
         }
 
