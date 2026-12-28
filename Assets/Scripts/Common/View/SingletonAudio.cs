@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Common.View
@@ -6,6 +7,7 @@ namespace Common.View
     public class SingletonAudio : MonoBehaviour
     {
         [SerializeField] private AudioSource seSource;
+        [SerializeField] private AudioSource coinSESource;
         [SerializeField] private AudioSource bgmSource;
         [SerializeField] private List<AudioClip> seClipList;
         [SerializeField] private List<AudioClip> bgmClipList;
@@ -33,6 +35,17 @@ namespace Common.View
                 return;
             bgmSource.clip = newClip;
             bgmSource.Play();
+        }
+
+        public void PlayCoinSE()
+        {
+            coinSESource.pitch += 0.1f;
+            coinSESource.PlayOneShot(seClipList[seList.IndexOf("Coin")]);
+        }
+
+        public void Initialze()
+        {
+            coinSESource.pitch = 1f;
         }
     }
 }

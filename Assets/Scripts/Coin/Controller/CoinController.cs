@@ -16,7 +16,7 @@ namespace Coin.Controller
 
         public override void OnPlayer()
         {
-            SingletonAudio.Instance.PlaySE("Coin");
+            SingletonAudio.Instance.PlayCoinSE();
             DestroyedAction.Invoke();
         }
 
