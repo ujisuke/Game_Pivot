@@ -16,7 +16,7 @@ namespace Common.View
             "Button", "Close", "Coin", "Block", "Switch", "Invincible", "Prohibit", "Teleporter", 
             "Idle", "Rotate", "Destroyed", "Retry", "Clear"};
         private readonly List<string> bgmList = new(){
-            "Title", "Map", "0", "1", "2", "3", "4", "Ending"};
+            "Title", "Map", "0", "1", "2", "3", "4", "Ending", "X"};
         
         private void Start()
         {
