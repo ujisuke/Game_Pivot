@@ -6,6 +6,7 @@ namespace Map.View
     public class MapView : MonoBehaviour
     {
         [SerializeField] private List<MapIcon> mapIconList = new();
+        [SerializeField] private List<MapIcon> exIconList = new();
         [SerializeField] private MapIcon endingIcon;
         [SerializeField] private List<UnlockIcon> unlockIconList = new();
 
@@ -14,6 +15,8 @@ namespace Map.View
             for(int i = 0; i < mapIconList.Count; i++)
                 mapIconList[i].SetNumber(i);
             endingIcon.SetEnding();
+            for(int i = 0; i < exIconList.Count; i++)
+                exIconList[i].SetNumber(i + 101);
             int currentStage = PlayerPrefs.GetInt("Stage", 0);
             for(int i = 0; i < unlockIconList.Count; i++)
             {

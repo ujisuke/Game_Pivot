@@ -13,7 +13,7 @@ namespace Stage.Model
         public static StageModel Instance => instance ?? new StageModel();
         private int coinCount;
         public bool IsClear => coinCount == 0;
-        private static readonly List<int> lastStageList = new(){5, 10, 15, 20};
+        private static readonly List<int> lastStageList = new(){5, 10, 15, 20, 101, 102, 103, 104};
         private int targetShot = 0;
         public int TargetShot => targetShot;
         private int shot = 0;
@@ -41,6 +41,11 @@ namespace Stage.Model
         public void Save()
         {
             int currentStage = int.Parse(StageController.Instance.gameObject.scene.name);
+            if(currentStage > 100)
+            {
+                PlayerPrefs.SetString(currentStage.ToString(), "True");
+                return;
+            }
             if(PlayerPrefs.GetInt("Stage", 0) > currentStage)
                 return;
             if(lastStageList.Contains(currentStage))

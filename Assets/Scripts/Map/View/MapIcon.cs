@@ -17,7 +17,19 @@ namespace Map.View
             this.id = id;
             currentStage = PlayerPrefs.GetInt("Stage", 0);
 
-            if(currentStage < id)
+            if(id > 100)
+            {
+                if(currentStage <= (id + 1) % 100 * 5)
+                {
+                    gameObject.SetActive(false);
+                    return;
+                }
+                iconBase.PlayAnimation("Idle");
+                number1.PlayAnimation((id % 100).ToString());
+                number10.PlayAnimation("X");
+                return;
+            }
+            else if(currentStage < id)
                 iconBase.PlayAnimation("Hide");
             else
                 iconBase.PlayAnimation("Idle");
@@ -36,7 +48,7 @@ namespace Map.View
 
         public void OnClick()
         {
-            if(currentStage >= id)
+            if(currentStage >= id || id > 100)
                 MapController.Instance.InvokeStage(id);
         }
 

@@ -27,7 +27,9 @@ namespace Stage.Controller
             sC.SettingAction += OnSetting;
             sC.RetryAction += OnRetry;
             sC.SV.Initialize();
-            if(sC.gameObject.scene.name == "0")
+            if(int.Parse(sC.gameObject.scene.name) > 100)
+                SingletonAudio.Instance?.PlayBGM("X");
+            else if(sC.gameObject.scene.name == "0")
                 SingletonAudio.Instance?.PlayBGM("0");
             else 
                 SingletonAudio.Instance?.PlayBGM(((int.Parse(sC.gameObject.scene.name) - 1) / 5).ToString());
