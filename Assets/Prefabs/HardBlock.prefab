@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3102546418522058639}
   - component: {fileID: 2984383634299117436}
   - component: {fileID: 945959692259968723}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: HardBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: -7960111561708114060, guid: 9979c98ac5135ea4eb12a6a6e04b6cbc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

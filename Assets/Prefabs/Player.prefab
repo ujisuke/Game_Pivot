@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1902832090075257809}
   - component: {fileID: 1028788295582850145}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AfterImage (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 5272476774585265500}
   - component: {fileID: 7764316904682148773}
   - component: {fileID: 2753239402386277345}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Energy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -215,7 +215,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1945011960697902426}
   - component: {fileID: 5418766282577101885}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AfterImage (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -306,7 +306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5213016455917398653}
   - component: {fileID: 3478496310380831577}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AfterImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -397,7 +397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6859529486799771890}
   - component: {fileID: 2461727325329801461}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: AfterImage (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 4206184620011363351}
   - component: {fileID: 8002707164327823664}
   - component: {fileID: 4753058485812231040}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Explosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -617,7 +617,7 @@ GameObject:
   - component: {fileID: 8138450106859261421}
   - component: {fileID: 4364541899802947045}
   - component: {fileID: 3834808566112809020}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Rail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -737,7 +737,7 @@ GameObject:
   - component: {fileID: 61487958269661470}
   - component: {fileID: 355013610956311629}
   - component: {fileID: 6369253604065177627}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}

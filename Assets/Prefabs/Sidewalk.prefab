@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1198413156249187389}
   - component: {fileID: 2182342251719922365}
   - component: {fileID: 501076139587134642}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sidewalk
   m_TagString: Untagged
   m_Icon: {fileID: 0}

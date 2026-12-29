@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1198413156249187389}
   - component: {fileID: 2182342251719922365}
   - component: {fileID: 501076139587134642}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: BubbleRightClick
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 2243355311598872634}
   - component: {fileID: 7631280479190308136}
   - component: {fileID: 5714442074603892961}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: BubbleRightClick
   m_TagString: Untagged
   m_Icon: {fileID: 0}

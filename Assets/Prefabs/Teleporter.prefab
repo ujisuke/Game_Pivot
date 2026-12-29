@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2984383634299117436}
   - component: {fileID: 945959692259968723}
   - component: {fileID: 4089362942988037873}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Teleporter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: -7960111561708114060, guid: ad1634f3f04c17647b633fceb4797a4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
