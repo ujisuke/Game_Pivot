@@ -19,12 +19,14 @@ namespace Player.View
         [SerializeField] private List<SpriteRenderer> afterImageList;
         private int afterImageCount = 0;
         private float time = 0f;
+        [SerializeField] private Rigidbody2D rb;
 
         public void Initialize(PlayerController pC)
         {
             this.pC = pC;
             for(int i = 0; i < afterImageList.Count; i++)
                 afterImageList[i].transform.parent = null;
+            rb.transform.parent = null;
         }
 
         public void Move(Vector2 velocity)
@@ -129,6 +131,11 @@ namespace Player.View
             afterImageCount++;
             if(afterImageCount >= 2 * afterImageList.Count)
                 afterImageCount = afterImageList.Count;
+        }
+
+        public void UpdateRigidBody()
+        {
+            rb.MovePosition(transform.position);
         }
     }
 }
