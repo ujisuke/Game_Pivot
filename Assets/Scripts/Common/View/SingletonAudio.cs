@@ -17,7 +17,11 @@ namespace Common.View
             "Idle", "Rotate", "Destroyed", "Retry", "Clear"};
         private readonly List<string> bgmList = new(){
             "Title", "Map", "0", "1", "2", "3", "4", "Ending", "X"};
-        
+        private readonly List<(int start, int end)> sampleList = new(){
+            (187425, 3754012), (187425, 3754012), (458552, 4864230), (1208340, 12528722), (1894095, 5640390), (749744, 2337124), (88156, 4623620), (187425, 3754012), (950355, 4500934)};
+
+        private int currentBGMIndex = 0;
+
         private void Start()
         {
             Instance = this;
@@ -35,6 +39,7 @@ namespace Common.View
                 return;
             bgmSource.clip = newClip;
             bgmSource.Play();
+            currentBGMIndex = bgmList.IndexOf(name);
         }
 
         public void PlayCoinSE()
@@ -46,6 +51,15 @@ namespace Common.View
         public void Initialze()
         {
             coinSESource.pitch = 1f;
+        }
+
+        private void Update()
+        {
+            if (!bgmSource.isPlaying) 
+                return;
+
+            if (bgmSource.timeSamples >= sampleList[currentBGMIndex].end)
+                bgmSource.timeSamples -= sampleList[currentBGMIndex].end - sampleList[currentBGMIndex].start;
         }
     }
 }
