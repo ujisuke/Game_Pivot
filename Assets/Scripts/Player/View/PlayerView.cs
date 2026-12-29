@@ -16,10 +16,17 @@ namespace Player.View
         private PlayerController pC;
         private Vector2 oldPivotPosition = new(-100f, -100f);
         private bool oldIsLeftRotate = false;
+        [SerializeField] private List<SpriteRenderer> afterImageList;
+        private int afterImageCount = 0;
+        private float time = 0f;
+        [SerializeField] private Rigidbody2D rb;
 
         public void Initialize(PlayerController pC)
         {
             this.pC = pC;
+            for(int i = 0; i < afterImageList.Count; i++)
+                afterImageList[i].transform.parent = null;
+            rb.transform.parent = null;
         }
 
         public void Move(Vector2 velocity)
@@ -36,6 +43,8 @@ namespace Player.View
             oldIsLeftRotate = pC.PM.IsLeftRotate;
             radiusLine.Make(newPivotPosition);
             energy.SetActive(true);
+            afterImageCount = 0;
+            time = 0f;
         }
 
         private void SetAngle(Vector2 newPivotPosition)
@@ -57,12 +66,29 @@ namespace Player.View
         {
             gameObject.transform.RotateAround(pivotPosition, Vector3.forward, angle * Time.deltaTime);
             radiusLine.Rotate(pivotPosition);
+            if(!pC.PM.IsBoosting)
+            {
+                for(int i = 0; i < afterImageList.Count; i++)
+                    afterImageList[i].color = new Color(1f, 1f, 1f, 0f);
+                time = 0f;
+                afterImageCount = 0;
+                return;
+            }
+            time += Time.deltaTime;
+            if(time < 0.02f)
+                return;
+            time = 0f;
+            SetAfterImage();
         }
 
         public void StopRotate()
         {
             radiusLine.DestroyLine();
             energy.SetActive(false);
+            for(int i = 0; i < afterImageList.Count; i++)
+                afterImageList[i].color = new Color(1f, 1f, 1f, 0f);
+            time = 0f;
+            afterImageCount = 0;
         }
 
         public void DestroyObject(float delay)
@@ -91,6 +117,25 @@ namespace Player.View
             transform.position = to;
             SetAngle(oldPivotPosition);
             radiusLine.ReMake();
+        }
+
+        public void SetAfterImage()
+        {
+            afterImageList[afterImageCount % afterImageList.Count].transform.position = transform.position;
+            afterImageList[afterImageCount % afterImageList.Count].transform.rotation = transform.rotation;
+            afterImageList[afterImageCount % afterImageList.Count].transform.localScale = transform.localScale;
+
+            for(int i = 0; i < math.min(afterImageCount, afterImageList.Count); i++)
+                afterImageList[(afterImageCount + i) % afterImageList.Count].color = new Color(1f, 1f, 1f, 1f / afterImageList.Count * ((i - 1) % afterImageList.Count));
+
+            afterImageCount++;
+            if(afterImageCount >= 2 * afterImageList.Count)
+                afterImageCount = afterImageList.Count;
+        }
+
+        public void UpdateRigidBody()
+        {
+            rb.MovePosition(transform.position);
         }
     }
 }

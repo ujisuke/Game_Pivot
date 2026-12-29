@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8955298811602750762}
   - component: {fileID: 3827809787109287693}
   - component: {fileID: 4938225986031286776}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
+  m_MaskInteraction: 1
   m_Sprite: {fileID: -7960111561708114060, guid: 9cc3ab971c530a34bb66c8a421425b31, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

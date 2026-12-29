@@ -9,7 +9,7 @@ namespace Common.Controller
     {
         public void OnTriggerEnter2D(Collider2D collision)
         {
-            if(collision.GetComponent<PlayerController>())
+            if(collision.name == "RB")
                 OnPlayer();
         }
 

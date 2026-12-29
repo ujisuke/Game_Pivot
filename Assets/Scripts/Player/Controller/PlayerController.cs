@@ -51,5 +51,10 @@ namespace Player.Controller
         {
             pV.Teleport(to);
         }
+
+        private void Update()
+        {
+            pV.UpdateRigidBody();
+        }
     }
 }

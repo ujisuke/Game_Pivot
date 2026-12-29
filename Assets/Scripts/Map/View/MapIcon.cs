@@ -19,7 +19,7 @@ namespace Map.View
 
             if(id > 100)
             {
-                if(currentStage <= (id + 1) % 100 * 5)
+                if(currentStage <= (id + 1) % 100 * 5 && !(id == 104 && PlayerPrefs.GetString("IsCleared", "False") == "True"))
                 {
                     gameObject.SetActive(false);
                     return;
