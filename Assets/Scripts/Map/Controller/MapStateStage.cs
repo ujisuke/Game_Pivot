@@ -17,10 +17,7 @@ namespace Map.Controller
         public void OnEnter()
         {
             SingletonAudio.Instance.PlaySE("Button");
-            if(id > 100)
-                TransitionController.Instance.ChangeScene("X" + (id % 100).ToString());
-            else
-                TransitionController.Instance.ChangeScene(id.ToString());
+            TransitionController.Instance.ChangeScene(id.ToString());
         }
 
         public void OnUpdate()
