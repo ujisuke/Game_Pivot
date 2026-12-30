@@ -48,13 +48,14 @@ namespace Stage.Model
                 SteamAchievement.UnlockAchievement(currentStage.ToString());
                 return;
             }
-            if(SaveSystem.Instance.GetInt("Stage") > currentStage)
-                return;
             if(lastStageList.Contains(currentStage))
             {
-                SaveSystem.Instance.SetString("IsUnlocking", "True");
                 SteamAchievement.UnlockAchievement(currentStage.ToString());
+                if(SaveSystem.Instance.GetInt("Stage") <= currentStage)
+                    SaveSystem.Instance.SetString("IsUnlocking", "True");
             }
+            if(SaveSystem.Instance.GetInt("Stage") > currentStage)
+                return;
             if(currentStage != 25)
                 SaveSystem.Instance.SetInt("Stage", currentStage + 1);
             else
