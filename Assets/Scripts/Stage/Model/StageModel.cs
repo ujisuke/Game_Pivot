@@ -61,7 +61,6 @@ namespace Stage.Model
             {
                 PlayerPrefs.SetInt("Stage", 25);
                 PlayerPrefs.SetString("IsCleared", "True");
-                SteamAchievement.UnlockAchievement("Clear");
             }
         }
 
