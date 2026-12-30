@@ -1,3 +1,4 @@
+using Save.Controller;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,7 @@ namespace Common.View
 
         private void Update()
         {
-            if(PlayerPrefs.GetString("Localize", "EN") == "JP")
+            if(SaveSystem.Instance.GetString("Localize") == "JP")
                 uiAnimation.PlayAnimation("JP");
             else
                 uiAnimation.PlayAnimation("EN");

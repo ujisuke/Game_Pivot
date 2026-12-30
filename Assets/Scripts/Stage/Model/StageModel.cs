@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Achievements;
 using Coin.Controller;
 using Player.Controller;
+using Save.Controller;
 using Stage.Controller;
 using Unity.Mathematics;
 using UnityEngine;
@@ -44,23 +45,22 @@ namespace Stage.Model
             int currentStage = int.Parse(StageController.Instance.gameObject.scene.name);
             if(currentStage > 100)
             {
-                PlayerPrefs.SetString(currentStage.ToString(), "True");
                 SteamAchievement.UnlockAchievement(currentStage.ToString());
                 return;
             }
-            if(PlayerPrefs.GetInt("Stage", 0) > currentStage)
+            if(SaveSystem.Instance.GetInt("Stage") > currentStage)
                 return;
             if(lastStageList.Contains(currentStage))
             {
-                PlayerPrefs.SetString("IsUnlocking", "True");
+                SaveSystem.Instance.SetString("IsUnlocking", "True");
                 SteamAchievement.UnlockAchievement(currentStage.ToString());
             }
             if(currentStage != 25)
-                PlayerPrefs.SetInt("Stage", currentStage + 1);
+                SaveSystem.Instance.SetInt("Stage", currentStage + 1);
             else
             {
-                PlayerPrefs.SetInt("Stage", 25);
-                PlayerPrefs.SetString("IsCleared", "True");
+                SaveSystem.Instance.SetInt("Stage", 25);
+                SaveSystem.Instance.SetString("IsCleared", "True");
             }
         }
 

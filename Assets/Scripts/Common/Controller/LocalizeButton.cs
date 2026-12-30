@@ -1,4 +1,5 @@
 using Common.View;
+using Save.Controller;
 using UnityEngine;
 
 namespace Common.Controller
@@ -11,7 +12,7 @@ namespace Common.Controller
 
         private void Update()
         {
-            if(PlayerPrefs.GetString("Localize", "EN") == language)
+            if(SaveSystem.Instance.GetString("Localize") == language)
                 button.PlayAnimation("True");
             else
                 button.PlayAnimation("False");
@@ -19,7 +20,7 @@ namespace Common.Controller
 
         public void SetLanguage()
         {
-            PlayerPrefs.SetString("Localize", language);
+            SaveSystem.Instance.SetString("Localize", language);
             button.PlayAnimation("True");
             anotherButton.PlayAnimation("False");
             SingletonAudio.Instance.PlaySE("Button");

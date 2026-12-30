@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Achievements;
 using Common.View;
+using Save.Controller;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -45,7 +46,7 @@ namespace Setting.View
 
         private void SetSlider(string name, Slider slider)
         {
-            float linear = PlayerPrefs.GetFloat(name, 0.3f);
+            float linear = SaveSystem.Instance.GetFloat(name);
             slider.value = linear;
             SetVolume(name, slider);
         }
@@ -57,7 +58,7 @@ namespace Setting.View
         private void SetVolume(string name, Slider slider)
         {
             float linear = slider.value;
-            PlayerPrefs.SetFloat(name, linear);
+            SaveSystem.Instance.SetFloat(name, linear);
             float decibel = linear <= 0f ? -80f : 20f * (Mathf.Log10(linear) + 1);
             audioMixer.SetFloat(name, decibel);
         }

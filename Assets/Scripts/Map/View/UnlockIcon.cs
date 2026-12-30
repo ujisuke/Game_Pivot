@@ -1,5 +1,6 @@
 using System.Collections;
 using Common.View;
+using Save.Controller;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,7 +55,7 @@ namespace Map.View
             underMask.gameObject.SetActive(false);
             overMask.gameObject.SetActive(false);
             gameObject.SetActive(false);
-            PlayerPrefs.SetString("IsUnlocking", "False");
+            SaveSystem.Instance.SetString("IsUnlocking", "False");
         }
     }
 }
