@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Achievements;
 using Coin.Controller;
 using Player.Controller;
 using Stage.Controller;
@@ -44,18 +45,23 @@ namespace Stage.Model
             if(currentStage > 100)
             {
                 PlayerPrefs.SetString(currentStage.ToString(), "True");
+                SteamAchievement.UnlockAchievement(currentStage.ToString());
                 return;
             }
             if(PlayerPrefs.GetInt("Stage", 0) > currentStage)
                 return;
             if(lastStageList.Contains(currentStage))
+            {
                 PlayerPrefs.SetString("IsUnlocking", "True");
+                SteamAchievement.UnlockAchievement(currentStage.ToString());
+            }
             if(currentStage != 25)
                 PlayerPrefs.SetInt("Stage", currentStage + 1);
             else
             {
                 PlayerPrefs.SetInt("Stage", 25);
                 PlayerPrefs.SetString("IsCleared", "True");
+                SteamAchievement.UnlockAchievement("Clear");
             }
         }
 

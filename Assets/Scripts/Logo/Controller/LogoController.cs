@@ -1,3 +1,4 @@
+using Achievements;
 using Logo.View;
 using Setting.Controller;
 using Transition.Controller;
@@ -19,6 +20,7 @@ namespace Logo.Controller
             if(SettingController.Instance == null)
                 SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive); 
             lV.Initialize();
+            SteamAchievement.UnlockAchievement("Launch");
         }
     }
 }
