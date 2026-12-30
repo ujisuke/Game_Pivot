@@ -46,6 +46,7 @@ namespace Map.View
             player.gameObject.SetActive(false);
             explosion.gameObject.SetActive(true);
             explosion.PlayAnimation("Idle");
+            SingletonAudio.Instance.PlaySE("Destroyed");
             yield return new WaitForSeconds(0.3f);
             iconImage.color = new Color(0f, 0f, 0f, 0f);
             yield return new WaitForSeconds(0.7f);
