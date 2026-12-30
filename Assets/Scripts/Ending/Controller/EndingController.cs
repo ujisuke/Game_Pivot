@@ -1,3 +1,4 @@
+using Achievements;
 using Common.View;
 using Setting.Controller;
 using Transition.Controller;
@@ -18,6 +19,7 @@ namespace Ending.Controller
             if(SettingController.Instance == null)
                 SceneManager.LoadSceneAsync("Setting", LoadSceneMode.Additive);  
             SingletonAudio.Instance?.PlayBGM("Ending");
+            SteamAchievement.UnlockAchievement("Clear");
         }
     }
 }

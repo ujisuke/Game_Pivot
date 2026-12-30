@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Achievements;
 using Common.View;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -84,6 +85,7 @@ namespace Setting.View
                 image.PlayAnimation("Up");
             mask.enabled = true;
             yield return new WaitForSeconds(0.6f);
+            SteamAchievement.UnlockAchievement("Hand");
             if(isUp)
                 image.PlayAnimation("DownIdle");
             else

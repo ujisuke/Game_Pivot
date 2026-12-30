@@ -138,3 +138,8 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 /[Aa]ssets/[Ss]ounds*
+/[Aa]ssets/[Aa]chievements*
+/[Aa]ssets/[Cc]om.rlabrecque.steamworks.net*
+/[Aa]ssets/[Ss]cripts/[Ss]teamworks.NET*
+/[Ss]team_appid.txt
+
