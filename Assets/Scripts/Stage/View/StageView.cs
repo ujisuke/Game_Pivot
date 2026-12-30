@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Common.View;
+using Save.Controller;
 using Stage.Model;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,7 +31,7 @@ namespace Stage.View
 
         public void Initialize()
         {
-            if(PlayerPrefs.GetString("Localize", "EN") == "JP")    
+            if(SaveSystem.Instance.GetString("Localize") == "JP")    
                 PlayAnimation(tryAnimator, "TryJP");
             else
                 PlayAnimation(tryAnimator, "TryEN");
@@ -78,7 +79,7 @@ namespace Stage.View
             tryAnimator.gameObject.SetActive(true);
             for(int i = 0; i < buttonList.Count; i++)
                 buttonList[i].SetActive(false);
-            if(PlayerPrefs.GetString("Localize", "EN") == "JP")    
+            if(SaveSystem.Instance.GetString("Localize") == "JP")    
                 PlayAnimation(tryAnimator, "RetryJP");
             else
                 PlayAnimation(tryAnimator, "RetryEN");

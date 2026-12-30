@@ -1,5 +1,6 @@
 using Common.View;
 using Map.Controller;
+using Save.Controller;
 using UnityEngine;
 
 namespace Map.View
@@ -15,11 +16,11 @@ namespace Map.View
         public void SetNumber(int id)
         {
             this.id = id;
-            currentStage = PlayerPrefs.GetInt("Stage", 0);
+            currentStage = SaveSystem.Instance.GetInt("Stage");
 
             if(id > 100)
             {
-                if(currentStage <= (id + 1) % 100 * 5 && !(id == 104 && PlayerPrefs.GetString("IsCleared", "False") == "True"))
+                if(currentStage <= (id + 1) % 100 * 5 && !(id == 104 && SaveSystem.Instance.GetString("IsCleared") == "True"))
                 {
                     gameObject.SetActive(false);
                     return;
@@ -39,8 +40,8 @@ namespace Map.View
 
         public void SetEnding()
         {
-            currentStage = PlayerPrefs.GetInt("Stage", 0);
-            if(PlayerPrefs.GetString("IsCleared", "False") == "True")
+            currentStage = SaveSystem.Instance.GetInt("Stage");
+            if(SaveSystem.Instance.GetString("IsCleared") == "True")
                 iconBase.PlayAnimation("Idle");
             else
                 iconBase.PlayAnimation("Hide");            

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Save.Controller;
 using UnityEngine;
 
 namespace Map.View
@@ -17,10 +18,10 @@ namespace Map.View
             endingIcon.SetEnding();
             for(int i = 0; i < exIconList.Count; i++)
                 exIconList[i].SetNumber(i + 101);
-            int currentStage = PlayerPrefs.GetInt("Stage", 0);
+            int currentStage = SaveSystem.Instance.GetInt("Stage");
             for(int i = 0; i < unlockIconList.Count; i++)
             {
-                if(PlayerPrefs.GetString("IsUnlocking", "False") == "False")
+                if(SaveSystem.Instance.GetString("IsUnlocking") == "False")
                 {    
                     unlockIconList[i].Initialize(false);
                     continue;
