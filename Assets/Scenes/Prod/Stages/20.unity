@@ -7037,6 +7037,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2182342251719922365, guid: a9fde6355e560af4d8b77be51be4c6c1, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     - target: {fileID: 2292681459869714842, guid: a9fde6355e560af4d8b77be51be4c6c1, type: 3}
       propertyPath: m_Name
       value: Sky
