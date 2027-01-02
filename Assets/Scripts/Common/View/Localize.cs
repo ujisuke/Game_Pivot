@@ -10,6 +10,8 @@ namespace Common.View
 
         private void Update()
         {
+            if(SaveSystem.Instance == null)
+                return;
             if(SaveSystem.Instance.GetString("Localize") == "JP")
                 uiAnimation.PlayAnimation("JP");
             else

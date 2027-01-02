@@ -20,7 +20,7 @@ namespace Block.Controller
             {
                 isHit = true;
                 explosion.SetActive(true);
-                SingletonAudio.Instance.PlaySE("Block");
+                SingletonAudio.Instance.PlayBlockSE();
                 DestroyedAction.Invoke();
             }
             else if(Vector2.Distance(PlayerController.Instance.transform.position, transform.position) <= distance)

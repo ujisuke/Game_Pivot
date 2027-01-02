@@ -31,10 +31,13 @@ namespace Stage.View
 
         public void Initialize()
         {
-            if(SaveSystem.Instance.GetString("Localize") == "JP")    
-                PlayAnimation(tryAnimator, "TryJP");
-            else
-                PlayAnimation(tryAnimator, "TryEN");
+            if(SaveSystem.Instance != null)
+            {
+                if(SaveSystem.Instance.GetString("Localize") == "JP")    
+                    PlayAnimation(tryAnimator, "TryJP");
+                else
+                    PlayAnimation(tryAnimator, "TryEN");
+            }
             ghost.gameObject.SetActive(false);
             mask.gameObject.SetActive(false);
             resultCanvas.gameObject.SetActive(false);
