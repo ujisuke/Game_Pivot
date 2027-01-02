@@ -18,6 +18,8 @@ namespace Switch.View
 
         public void OnDestroyObject(Animator activatedObject)
         {
+            if(activatedObject == null)
+                return;
             activatedObject.gameObject.SetActive(true);
             Destroy(spriteAnimator.gameObject);
         }
